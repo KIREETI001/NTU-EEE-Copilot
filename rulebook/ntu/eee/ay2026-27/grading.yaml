@@ -1,0 +1,156 @@
+# =============================================================================
+# GRADING · FGO · HONOURS  —  NTU / EEE / AY2026-27  (Expanded FGO regime)
+# =============================================================================
+# ⚠  HIGHEST-LIABILITY FILE IN THE REPOSITORY.
+# Every value here drives a number a student may act on. The engine treats
+# this file as authoritative; the UI must surface the irreversibility and
+# "verify with the Office of Academic Services" disclaimer on any FGO output.
+# =============================================================================
+# AY2026-27: verified 2026-12-08 against the AY2026-27 Academic Handbook v3
+# (last updated 31 Jul 2026): s6.2.1 scale, s6.3 FGO, s6.6 honours, s6.7
+# Dean's List. This cohort is under the Expanded FGO from Year 1.
+# =============================================================================
+
+gpa_scale:
+  confidence: "verified"
+  max: 5.00
+  grades:
+    "A+":  5.00
+    "A":   5.00
+    "A-":  4.50
+    "B+":  4.00
+    "B":   3.50
+    "B-":  3.00
+    "C+":  2.50
+    "C":   2.00
+    "D+":  1.50
+    "D":   1.00
+    "F":   0.00
+  # Excluded from CGPA entirely. Per the official Degree Audit legend:
+  #   P=Pass  NR=No Record  LOA/ABS=Absent (valid reasons)  EX=Exempted
+  #   IP=In Progress  I=Medical Leave  DI=Distinction (pass outcome, no GPA pt)
+  #   TC=Transfer Credit
+  non_gpa_outcomes: ["P", "NR", "LOA", "EX", "IP", "TC", "I", "ABS", "DI"]
+  min_cgpa_to_graduate: 2.00
+
+# -----------------------------------------------------------------------------
+# FLEXIBLE GRADING OPTION (Expanded FGO) — applies to this cohort from Year 1.
+# Supersedes BOTH the COVID-era S/U scheme AND the earlier (AY2024-25) FGO.
+# -----------------------------------------------------------------------------
+fgo:
+  regime: "expanded"
+  confidence: "verified"
+  effective: "AY2025-26 Semester 2 (this cohort: from matriculation)"
+
+  # Grade transformation when FGO is exercised on a course:
+  transform:
+    pass_grades: ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D+", "D"]   # -> P
+    fail_grade: "F"                                                          # -> NR
+  pass_label: "P"
+  fail_label: "NR"
+
+  effects:
+    excluded_from_cgpa: true
+    pass_counts_toward_graduation_au: true
+    pass_counts_toward_letter_graded_floor: false   # still must hit 69 AU letter-graded independently
+    pass_counts_toward_specialization: false         # carried from AY2025-26; see specializations.yaml fgo_excluded_note
+    pass_counts_toward_specialization_confidence: "unverified"
+    nr_earns_au: false
+    nr_on_external_transcript: false                 # NR shows internally only
+    pass_on_external_transcript: true
+
+  # IRREVERSIBLE. The engine returns this on every simulation; the UI must shout it.
+  irreversible: true
+  irreversible_text: "FGO declarations are IRREVOCABLE once submitted. Quota is deducted per course attempt and cannot be restored."
+
+  # Quota for THIS cohort (4-year, admitted to Year 1).
+  quota:
+    total_au: 24
+    confidence: "verified"
+    # Sub-cap: max AU that may be FGO'd across these categories COMBINED.
+    subcap_au: 12
+    subcap_categories: ["CORE", "MPE", "ICC_CC", "ICC_PROFESSIONAL", "ICC_CARE_SERVE_LEARN", "TAIS", "USP", "NGLP", "GER"]
+    subcap_categories_confidence: "unverified"
+    subcap_categories_note: >
+      Cross-checked 2026-12-08 against the AY2026-27 Academic Handbook (s6.3.7,
+      last updated 31 Jul 2026): its sub-cap footnote lists Major Core, ICC
+      (Common Core, Professional Series, Care Serve Learn) and named TAIS-Core,
+      USP-Core, NGLP-Core, TAIS-PE and USP-PE1 courses. It does NOT list GER.
+      GER is kept here deliberately: counting it against the sub-cap is the
+      conservative (stricter) reading until confirmed with OAS.
+    # Remaining quota (up to total) applies to:
+    remainder_categories: ["BDE", "MPE_BDE_OPTION"]
+    note: >
+      24 AU total, of which at most 12 AU may fall on Major Core / MPE / ICC
+      combined. NOTE: under the EARLIER (AY2024-25) FGO, ICC Common Core was
+      EXCLUDED from FGO; the Expanded FGO now PERMITS it within the 12 AU
+      sub-cap. This is the per-cohort branch the engine must respect.
+
+  # Course categories that can NEVER be FGO'd:
+  ineligible_categories: ["FYP", "INTERNSHIP", "SANCTIONED"]
+  ineligible_note: "Final Year Projects, Professional Internships/Attachments, and courses under academic sanction are never FGO-eligible."
+  # Specific courses that can NEVER be FGO'd, by CODE. Defense-in-depth: the
+  # engine blocks these even if the caller miscategorizes them — the degree
+  # rulebook files EE4080 under CORE and EE3279 under FC, so a category-only
+  # check would miss them. Kept in sync with degree.yaml
+  # key_courses[].fgo_eligible:false (a test enforces the two agree).
+  ineligible_courses: ["EE4080", "EE3279"]
+  ineligible_courses_confidence: "unverified"   # rule verified (s6.3.6); course CODES carried from ay2025-26
+
+  eligibility:
+    eligible: "All undergraduate students"
+    excluded_students: ["LKCMedicine", "exchange", "non-graduating"]
+    min_grade_to_exercise: null   # even an F can be FGO'd (-> NR); no minimum grade gate
+    confidence: "verified"
+
+  timing:
+    window: "Stipulated window after results release (historically ~2-4 days)."
+    late_declarations_accepted: false
+    confidence: "verified"
+    note: "Exact dates vary by semester; surface 'check official calendar' in UI."
+
+  # Quotas for OTHER cohort shapes (kept here for when the rulebook expands;
+  # the engine reads only the active cohort's `quota` above).
+  other_cohort_quotas:
+    four_or_five_year_year1: { total_au: 24, subcap_au: 12 }
+    four_year_direct_year2:  { total_au: 21, subcap_au: 12 }
+    part_time:               { total_au: 21, subcap_au: null }
+    three_year:              { total_au: 21, subcap_au: null }
+  other_cohort_quotas_confidence: "unverified"
+  other_cohort_quotas_note: >
+    AY2026-27 Handbook s6.3.7 states the 12 AU sub-cap without exempting
+    3-year or part-time programmes, which contradicts subcap_au: null above.
+    It also does not mention a direct-Year-2 quota. Not used by the engine for
+    this (4-year, Year-1) cohort; confirm before any other cohort shape ships.
+
+# -----------------------------------------------------------------------------
+# HONOURS CLASSIFICATION — College of Engineering.
+# -----------------------------------------------------------------------------
+honours:
+  confidence: "verified"
+  nomenclature_effective: "AY2017-18"
+  # Engineering-specific gate on the top class:
+  engineering_fyp_rule_confidence: "unverified"   # College of Engineering rule carried from ay2025-26; handbook s6.6 defers to colleges
+  engineering_fyp_rule:
+    applies_to: ["Honours (Highest Distinction)"]
+    min_fyp_grade: "A-"
+    note: "Highest Distinction requires CGPA >= 4.50 AND at least A- in the FYP. Opting out of FYP forfeits Highest Distinction and Distinction."
+  classes:
+    - { name: "Honours (Highest Distinction)", min_cgpa: 4.50, max_cgpa: 5.00, former: "First Class" }
+    - { name: "Honours (Distinction)",         min_cgpa: 4.00, max_cgpa: 4.49, former: "Second Upper" }
+    - { name: "Honours (Merit)",               min_cgpa: 3.50, max_cgpa: 3.99, former: "Second Lower" }
+    - { name: "Honours",                        min_cgpa: 3.00, max_cgpa: 3.49, former: "Third Class" }
+    - { name: "Pass",                           min_cgpa: 2.00, max_cgpa: 2.99, former: "Pass" }
+
+dean_list:
+  confidence: "verified"
+  rule: "Top 5% of cohort with YGPA >= 4.50, assessed on YGPA BEFORE FGO is applied."
+  # From the AY2026-27 Handbook s6.7.
+  min_letter_graded_au: { full_time: 12, part_time: 6 }
+  exclusions: "Letter-graded Professional Internship/Attachment, FGO-declared BDEs, Pass/Fail, EX, IP, LOA courses; students with academic or disciplinary misconduct records."
+  details_confidence: "verified"
+
+freshmen_gpa_exemption:
+  applies: false
+  confidence: "unverified"
+  note: "Not in the AY2026-27 Handbook; NTU's FGO page says the scheme is being phased out (folded into FGO). Treat as not applicable to this cohort until OAS confirms."
