@@ -43,9 +43,9 @@ jobs:
           fi
       - name: Build explorer
         run: npm run explorer:build
-      - name: Proxy allowlist unit tests
+      - name: Proxy allowlist + job matcher parity tests
         working-directory: apps/explorer
-        run: node --test lib/optimizer-proxy.test.mjs
+        run: node --test lib/optimizer-proxy.test.mjs lib/jobmatch.test.mjs
       - name: No sensitive logging on the engine request path (PDPA)
         run: |
           if grep -rnE "print\(|logging\." services/engine/app/main.py services/engine/app/parser/audit.py services/engine/app/engine; then

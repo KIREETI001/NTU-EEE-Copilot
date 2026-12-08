@@ -45,6 +45,21 @@ python -m pytest            # 20 tests, run against the real rulebook
 uvicorn app.main:app --reload --port 8000   # → http://localhost:8000/docs
 ```
 
+## Jobs for my courses (prototype)
+
+Rank live MyCareersFuture jobs by how much of each ad a specific NTU EEE course backs up, or start from a role and see which electives and specialization cover it.
+
+- **Explorer:** `/jobs`. Matching runs in the browser (`apps/explorer/lib/jobmatch.ts`), so the course list never leaves it. `/api/jobs` only proxies the search keywords to MyCareersFuture.
+- **Engine:** `POST /jobmatch` and `POST /jobmatch/plan`, plus a CLI:
+  ```bash
+  cd services/engine
+  python -m app.jobmatch_cli --courses EE3015,EE4532,IE3102 --query "power electronics engineer"
+  python -m app.jobmatch_cli --plan --query "rf engineer" --courses EE2101
+  ```
+- **Data:** `rulebook/ntu/eee/ay2025-26/skills.yaml`, tagged `unverified`. Course coverage was checked against NTU's course outlines, but the skill labels are our own reading of them.
+- **Parity:** the Python engine and the TS port both assert against `services/engine/tests/fixtures/jobmatch_golden.json`. Regenerate it with `python tests/regen_jobmatch_golden.py` after an intended change.
+- **Offline dev:** `JOBS_FIXTURE_FILE=/abs/path/to/saved.json npm run explorer:dev` serves saved MyCareersFuture results. This is ignored in production.
+
 ## Status
 
 - ✅ Rulebook spine (AY2025-26 EEE, full provenance)

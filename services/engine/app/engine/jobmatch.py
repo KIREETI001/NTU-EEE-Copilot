@@ -10,7 +10,7 @@ for is backed by a specific course, and say:
 
 Privacy: the course list is an argument, never stored. Grades are not needed and
 not accepted. The skills map comes from rulebook/<cohort>/skills.yaml and is
-`unverified` (inferred from titles); every result says so.
+`unverified` (labels are our reading of NTU course outlines); every result says so.
 """
 from __future__ import annotations
 
@@ -183,6 +183,75 @@ def rank_jobs(index: SkillIndex, courses: list[str], jobs: list[dict],
         "results": top,
         "recurring_gaps": recurring,
         "confidence": index.confidence,
-        "caveat": ("Course-to-skill mapping is inferred from course titles and is "
-                   "unverified against NTU syllabi. Treat matches as leads, not verdicts."),
+        "caveat": ("Course coverage is read from NTU course outlines, but the skill labels are "
+                   "our interpretation (unverified). Treat matches as leads, not verdicts."),
+    }
+
+
+# --- Reverse mode: target role -> courses ------------------------------------
+
+def plan_for_role(index: SkillIndex, jobs: list[dict], taken: list[str] | None = None,
+                  specializations: list[dict] | None = None, max_courses: int = 6,
+                  suggestable: set[str] | None = None) -> dict:
+    """What does the market for this role ask for, and which courses get you there?
+
+    `jobs` are postings for the target role (e.g. an MCF search). Skills are
+    ranked by the share of postings that ask for them; courses are picked
+    greedily by how much still-uncovered demand they add; specializations are
+    ranked by how much demand their electives cover.
+    """
+    taken_set = {c.strip().upper() for c in (taken or []) if c.strip()}
+    have = profile_from_courses(index, list(taken_set))["evidence"]
+    n = len(jobs)
+    freq: dict[str, int] = {}
+    for j in jobs:
+        for sid in demanded_skills(index, j):
+            freq[sid] = freq.get(sid, 0) + 1
+    demand = {sid: c / n for sid, c in freq.items()} if n else {}
+
+    skills_out = [
+        {"skill": sid, "label": index.skills[sid].label, "share": round(s, 3),
+         "have": sid in have, "courses": have.get(sid, [])}
+        for sid, s in sorted(demand.items(), key=lambda kv: -kv[1])
+    ]
+
+    # Greedy cover of the demand you can't yet evidence.
+    uncovered = {sid: s for sid, s in demand.items() if sid not in have}
+    picks = []
+    # Only suggest courses a student actually chooses (electives / MPEs), never core.
+    pool = suggestable if suggestable is not None else set(index.course_skills)
+    candidates = {c for c in index.course_skills if c in pool and c not in taken_set}
+    while uncovered and len(picks) < max_courses:
+        best, gain = None, 0.0
+        for c in sorted(candidates):
+            g = sum(uncovered.get(sid, 0.0) for sid in index.course_skills[c])
+            if g > gain + 1e-9:
+                best, gain = c, g
+        if not best or gain < 0.05:
+            break
+        covers = [sid for sid in index.course_skills[best] if sid in uncovered]
+        picks.append({"code": best, "title": index.course_titles.get(best),
+                      "adds": [index.skills[s].label for s in covers], "gain": round(gain, 3)})
+        for sid in covers:
+            uncovered.pop(sid, None)
+        candidates.discard(best)
+
+    specs_out = []
+    for sp in specializations or []:
+        codes = [c["code"] for k in ("design_electives", "technical_electives") for c in sp.get(k, [])]
+        sids = {sid for c in codes for sid in index.course_skills.get(c, [])}
+        cover = sum(demand.get(sid, 0.0) for sid in sids)
+        total = sum(demand.values()) or 1.0
+        specs_out.append({"slug": sp["slug"], "name": sp["name"], "coverage": round(cover / total, 3),
+                          "confidence": sp.get("confidence")})
+    specs_out.sort(key=lambda s: -s["coverage"])
+
+    return {
+        "postings": n,
+        "skills": skills_out,
+        "suggested_courses": picks,
+        "specializations": specs_out,
+        "confidence": index.confidence,
+        "caveat": ("Demand comes from the postings searched; course picks come from an "
+                   "unverified course-to-skill map. Check prerequisites and availability in the rulebook."),
     }

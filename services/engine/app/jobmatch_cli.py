@@ -4,6 +4,9 @@
     python -m app.jobmatch_cli --courses EE3015,EE4532,EE4524,IE3102 \
         --query "power electronics engineer" --query "embedded engineer"
 
+    # reverse mode: which courses / specialization fit a target role?
+    python -m app.jobmatch_cli --plan --query "rf engineer" [--courses EE2101,EE3101]
+
     # offline / sandbox: rank a saved MCF response instead of calling the API
     python -m app.jobmatch_cli --courses EE3015,EE4532 --jobs-file saved.json
 
@@ -15,8 +18,9 @@ import argparse
 import json
 import sys
 
-from .engine.jobmatch import rank_jobs
-from .jobmatch_service import skill_index
+from .engine.jobmatch import plan_for_role, rank_jobs
+from .rulebook import load_cohort
+from .jobmatch_service import elective_codes, skill_index
 from .mcf import McfUnavailable, search_jobs
 
 
@@ -39,7 +43,8 @@ def _load_jobs(args) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--courses", required=True, help="comma-separated course codes you passed")
+    ap.add_argument("--courses", default="", help="comma-separated course codes you passed")
+    ap.add_argument("--plan", action="store_true", help="reverse mode: target role -> courses")
     ap.add_argument("--query", action="append", help="MyCareersFuture keyword search (repeatable)")
     ap.add_argument("--jobs-file", action="append", help="saved MCF /v2/jobs JSON (repeatable)")
     ap.add_argument("--per-query", type=int, default=50)
@@ -58,7 +63,29 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     courses = [c for c in args.courses.split(",") if c.strip()]
-    out = rank_jobs(skill_index("ntu", "eee", args.cohort), courses, jobs,
+    index = skill_index("ntu", "eee", args.cohort)
+    if args.plan:
+        bundle = load_cohort("ntu", "eee", args.cohort)
+        plan = plan_for_role(index, jobs, courses, bundle["specializations"]["specializations"],
+                             suggestable=elective_codes(bundle))
+        if args.json:
+            print(json.dumps(plan, indent=2))
+            return 0
+        print(f"{plan['postings']} postings scanned. What they ask for:")
+        for s in plan["skills"][:12]:
+            mark = "have" if s["have"] else "gap "
+            print(f"  [{mark}] {s['share']:>4.0%}  {s['label']}" + (f"  ({', '.join(s['courses'])})" if s["courses"] else ""))
+        print("\nCourses that close the most gaps:")
+        for c in plan["suggested_courses"]:
+            print(f"  {c['code']} {c['title'] or ''} -> {', '.join(c['adds'])}")
+        print("\nSpecializations by demand coverage:")
+        for sp in plan["specializations"][:4]:
+            print(f"  {sp['coverage']:.0%}  {sp['name']}")
+        print(f"\n{plan['caveat']}")
+        return 0
+    if not courses:
+        ap.error("--courses is required unless --plan")
+    out = rank_jobs(index, courses, jobs,
                     max_years=None if args.max_years < 0 else args.max_years, limit=args.top)
     if args.json:
         print(json.dumps(out, indent=2))

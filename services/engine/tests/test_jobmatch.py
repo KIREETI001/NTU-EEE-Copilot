@@ -80,3 +80,45 @@ def test_api_jobmatch_with_supplied_jobs():
 def test_api_jobmatch_needs_a_source():
     r = TestClient(app).post("/jobmatch", json={"courses": ["EE4532"]})
     assert r.status_code == 422
+
+
+def test_plan_for_role_suggests_courses_for_missing_demand(index):
+    from app.engine.jobmatch import plan_for_role
+    from app.rulebook import load_cohort
+    specs = load_cohort("ntu", "eee", "ay2025-26")["specializations"]["specializations"]
+    power_ads = [JOBS[0], JOBS[1]]
+    out = plan_for_role(index, power_ads, taken=["EE2101"], specializations=specs)
+    assert out["postings"] == 2
+    picked = [c["code"] for c in out["suggested_courses"]]
+    assert any(c in picked for c in ("EE3015", "EE4532", "EE4524", "EE4534"))
+    assert out["specializations"][0]["slug"] == "power-clean-energy"
+    assert "EE2101" not in picked
+
+
+def test_plan_for_role_skips_what_you_already_have(index):
+    from app.engine.jobmatch import plan_for_role
+    out = plan_for_role(index, [JOBS[2]], taken=["IE4424", "IE4476", "IE4483"])
+    assert all(s["have"] for s in out["skills"] if s["skill"] in ("machine-learning", "computer-vision"))
+    assert not any(c["code"] in ("IE4424", "IE4476") for c in out["suggested_courses"])
+
+
+def test_api_plan():
+    r = TestClient(app).post("/jobmatch/plan", json={"jobs": JOBS[:2], "taken": []})
+    assert r.status_code == 200 and r.json()["suggested_courses"]
+
+
+def test_matches_golden_file_shared_with_explorer(index):
+    """The Explorer's TS port asserts against the same golden file."""
+    from app.engine.jobmatch import plan_for_role
+    from app.jobmatch_service import elective_codes
+    from app.rulebook import load_cohort
+    golden = json.loads((Path(__file__).parent / "fixtures" / "jobmatch_golden.json").read_text())
+    out = rank_jobs(index, golden["courses"], JOBS)
+    got = [{"uuid": r["uuid"], "score": r["score"], "matched": [m["skill"] for m in r["matched"]],
+            "gaps": [g["skill"] for g in r["gaps"]]} for r in out["results"]]
+    assert got == golden["rank"]
+    b = load_cohort("ntu", "eee", "ay2025-26")
+    plan = plan_for_role(index, JOBS, golden["plan_taken"], b["specializations"]["specializations"],
+                         suggestable=elective_codes(b))
+    assert [c["code"] for c in plan["suggested_courses"]] == golden["plan_courses"]
+    assert [s["slug"] for s in plan["specializations"]] == golden["plan_specs"]

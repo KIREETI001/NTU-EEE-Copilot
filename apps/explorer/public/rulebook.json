@@ -1710,6 +1710,81 @@
         },
         "course_skills": {
           "confidence": "unverified",
+          "outline_source": "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main",
+          "outline_checked_on": "2026-12-08",
+          "outline_checked": [
+            "BG3104",
+            "BG3105",
+            "EE2073",
+            "EE2101",
+            "EE2102",
+            "EE2103",
+            "EE3011",
+            "EE3013",
+            "EE3015",
+            "EE3018",
+            "EE3019",
+            "EE3101",
+            "EE3180",
+            "EE4227",
+            "EE4228",
+            "EE4268",
+            "EE4273",
+            "EE4285",
+            "EE4323",
+            "EE4324",
+            "EE4341",
+            "EE4343",
+            "EE4344",
+            "EE4523",
+            "EE4524",
+            "EE4530",
+            "EE4532",
+            "EE4533",
+            "EE4534",
+            "EE4623",
+            "EE4624",
+            "EE4645",
+            "EE4647",
+            "EE4903",
+            "EE4904",
+            "EE6108",
+            "EE6111",
+            "EE6225",
+            "EE6301",
+            "EE6309",
+            "EE6403",
+            "EE6405",
+            "EE6427",
+            "EE6601",
+            "EE6610",
+            "IE2108",
+            "IE2110",
+            "IE3012",
+            "IE3014",
+            "IE3017",
+            "IE3102",
+            "IE4001",
+            "IE4120",
+            "IE4129",
+            "IE4154",
+            "IE4155",
+            "IE4424",
+            "IE4476",
+            "IE4483",
+            "IE4497",
+            "IE4727",
+            "IE4728",
+            "IE4756",
+            "IE4758",
+            "IE4791"
+          ],
+          "outline_not_found": [
+            "EE3279",
+            "EE4535",
+            "IE4491",
+            "IE4757"
+          ],
           "map": {
             "EE2101": [
               "circuit-analysis"
@@ -1721,9 +1796,6 @@
             "EE2103": [
               "semiconductor"
             ],
-            "IE2107": [
-              "matlab"
-            ],
             "IE2108": [
               "software-eng",
               "python"
@@ -1733,22 +1805,19 @@
             ],
             "EE2073": [
               "project-delivery",
-              "embedded"
+              "circuit-analysis"
             ],
             "EE3101": [
-              "electromagnetics",
-              "rf"
+              "electromagnetics"
             ],
             "EE3180": [
-              "project-delivery",
-              "embedded"
+              "project-delivery"
             ],
             "EE3279": [
               "project-delivery"
             ],
             "EE3011": [
-              "control-systems",
-              "matlab"
+              "control-systems"
             ],
             "EE3013": [
               "semiconductor"
@@ -1768,8 +1837,7 @@
               "communications"
             ],
             "IE3014": [
-              "dsp",
-              "matlab"
+              "dsp"
             ],
             "IE3017": [
               "networking"
@@ -1779,19 +1847,19 @@
             ],
             "EE4227": [
               "control-systems",
-              "project-delivery"
+              "embedded",
+              "power-electronics"
             ],
             "EE4228": [
               "machine-learning",
-              "control-systems"
+              "computer-vision"
             ],
             "EE4268": [
               "robotics",
               "control-systems"
             ],
             "EE4273": [
-              "control-systems",
-              "embedded"
+              "control-systems"
             ],
             "EE4285": [
               "machine-learning"
@@ -1808,7 +1876,8 @@
               "ic-design"
             ],
             "EE4341": [
-              "analog-design"
+              "analog-design",
+              "power-electronics"
             ],
             "EE4343": [
               "rf",
@@ -1864,7 +1933,8 @@
               "semiconductor"
             ],
             "EE6601": [
-              "semiconductor"
+              "semiconductor",
+              "packaging"
             ],
             "EE6610": [
               "packaging",
@@ -1877,8 +1947,7 @@
               "biomedical"
             ],
             "EE6301": [
-              "biomedical",
-              "iot-cps"
+              "biomedical"
             ],
             "BG3104": [
               "biomedical",
@@ -1913,8 +1982,7 @@
               "software-eng"
             ],
             "IE4424": [
-              "machine-learning",
-              "python"
+              "machine-learning"
             ],
             "IE4476": [
               "computer-vision"
@@ -1931,19 +1999,19 @@
             ],
             "EE6403": [
               "networking",
-              "software-eng"
+              "dsp"
             ],
             "EE6405": [
               "nlp",
-              "machine-learning"
+              "machine-learning",
+              "python"
             ],
             "EE6427": [
               "computer-vision",
               "dsp"
             ],
             "IE4727": [
-              "web-dev",
-              "databases"
+              "web-dev"
             ],
             "IE4728": [
               "networking"

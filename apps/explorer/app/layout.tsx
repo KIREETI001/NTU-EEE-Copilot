@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "/", label: "Specializations" },
+  { href: "/jobs", label: "Jobs for my courses" },
   { href: "/admissions", label: "Admissions" },
   { href: "/optimizer", label: "CGPA & FGO planner" },
   { href: "/eligibility", label: "My eligibility" },

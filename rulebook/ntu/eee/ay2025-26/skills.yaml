@@ -2,12 +2,11 @@
 # SKILLS MAP  —  NTU / EEE / AY2025-26   (feeds the job matcher)
 # =============================================================================
 # Course code -> employer-facing skills, plus the words job ads use for each
-# skill. This is an INFERENCE from course titles and EEE domain knowledge, NOT
-# an NTU-published fact: NTU does not publish module-to-skill mappings, and
-# these labels are NOT yet aligned to SkillsFuture TSC codes. Hence every
-# block is `unverified` until checked against each course's syllabus
-# (course content outline) and the SSG Skills Framework for Electronics /
-# Engineering Services. Never upgrade without that check.
+# skill. NTU does not publish module-to-skill mappings, and these labels are
+# NOT yet aligned to SkillsFuture TSC codes, so every block is `unverified`.
+# Course coverage has been read from NTU's course outlines (see
+# course_skills.outline_*); the skill labels are our reading of them.
+# Never upgrade without an external mapping to check against.
 #
 # `aliases` are matched case-insensitively on word boundaries against job
 # title, description and MyCareersFuture's own skill tags. Keep aliases >= 3
@@ -51,39 +50,46 @@ skills:
     - { id: matlab,             label: "MATLAB / Simulink",         aliases: ["matlab", "simulink"] }
     - { id: project-delivery,   label: "Engineering project delivery", aliases: ["project management", "prototyping", "product development", "design review"] }
 
-# What each course most plausibly lets a graduate claim. Inferred from course
-# title + EEE syllabus norms; verify against each course outline.
+# What each course lets a graduate claim. First drafted from course titles, then
+# corrected on 2026-12-08 against NTU's official "Content of Courses" pages
+# (AY2025 S1/S2, AY2026 S1). Those pages verify what each course COVERS; turning
+# that into employer-facing skill labels is still our judgement, so the block
+# stays `unverified`. `outline_checked` lists the codes whose outline was read.
+# IE2107 (Engineering Mathematics II) is deliberately unmapped: no job-ad skill.
 course_skills:
   confidence: "unverified"
+  outline_source: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
+  outline_checked_on: "2026-12-08"
+  outline_checked: [BG3104, BG3105, EE2073, EE2101, EE2102, EE2103, EE3011, EE3013, EE3015, EE3018, EE3019, EE3101, EE3180, EE4227, EE4228, EE4268, EE4273, EE4285, EE4323, EE4324, EE4341, EE4343, EE4344, EE4523, EE4524, EE4530, EE4532, EE4533, EE4534, EE4623, EE4624, EE4645, EE4647, EE4903, EE4904, EE6108, EE6111, EE6225, EE6301, EE6309, EE6403, EE6405, EE6427, EE6601, EE6610, IE2108, IE2110, IE3012, IE3014, IE3017, IE3102, IE4001, IE4120, IE4129, IE4154, IE4155, IE4424, IE4476, IE4483, IE4497, IE4727, IE4728, IE4756, IE4758, IE4791]
+  outline_not_found: [EE3279, EE4535, IE4491, IE4757]
   map:
     EE2101: [circuit-analysis]
     EE2102: [analog-design, circuit-analysis]
     EE2103: [semiconductor]
-    IE2107: [matlab]
     IE2108: [software-eng, python]
     IE2110: [dsp]
-    EE2073: [project-delivery, embedded]
-    EE3101: [electromagnetics, rf]
-    EE3180: [project-delivery, embedded]
+    EE2073: [project-delivery, circuit-analysis]
+    EE3101: [electromagnetics]
+    EE3180: [project-delivery]
     EE3279: [project-delivery]
-    EE3011: [control-systems, matlab]
+    EE3011: [control-systems]
     EE3013: [semiconductor]
     EE3015: [power-systems, power-electronics]
     EE3018: [optical]
     EE3019: [ic-design, analog-design]
     IE3012: [communications]
-    IE3014: [dsp, matlab]
+    IE3014: [dsp]
     IE3017: [networking]
     IE3102: [embedded]
-    EE4227: [control-systems, project-delivery]
-    EE4228: [machine-learning, control-systems]
+    EE4227: [control-systems, embedded, power-electronics]
+    EE4228: [machine-learning, computer-vision]
     EE4268: [robotics, control-systems]
-    EE4273: [control-systems, embedded]
+    EE4273: [control-systems]
     EE4285: [machine-learning]
     EE6225: [control-systems]
     EE4323: [ic-design, analog-design]
     EE4324: [rf, ic-design]
-    EE4341: [analog-design]
+    EE4341: [analog-design, power-electronics]
     EE4343: [rf, analog-design]
     EE4344: [ic-design, digital-design]
     EE6309: [ic-design, digital-design]
@@ -98,11 +104,11 @@ course_skills:
     EE4624: [tcad, ic-design]
     EE4645: [semiconductor]
     EE4647: [semiconductor]
-    EE6601: [semiconductor]
+    EE6601: [semiconductor, packaging]
     EE6610: [packaging, semiconductor]
     EE4903: [biomedical]
     EE4904: [biomedical]
-    EE6301: [biomedical, iot-cps]
+    EE6301: [biomedical]
     BG3104: [biomedical, computer-vision]
     BG3105: [biomedical]
     IE4120: [optical, communications]
@@ -112,15 +118,15 @@ course_skills:
     EE6108: [networking]
     EE6111: [communications]
     IE4001: [software-eng]
-    IE4424: [machine-learning, python]
+    IE4424: [machine-learning]
     IE4476: [computer-vision]
     IE4483: [machine-learning, data-analysis]
     IE4491: [data-analysis]
     IE4497: [machine-learning]
-    EE6403: [networking, software-eng]
-    EE6405: [nlp, machine-learning]
+    EE6403: [networking, dsp]
+    EE6405: [nlp, machine-learning, python]
     EE6427: [computer-vision, dsp]
-    IE4727: [web-dev, databases]
+    IE4727: [web-dev]
     IE4728: [networking]
     IE4756: [computer-arch]
     IE4757: [iot-cps, embedded]

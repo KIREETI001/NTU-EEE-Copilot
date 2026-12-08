@@ -22,6 +22,7 @@ from .engine import (
     classify_honours,
     compute_cgpa,
     plan_specialization,
+    plan_for_role,
     rank_jobs,
     quota_status,
     simulate_fgo,
@@ -39,7 +40,7 @@ from .models import (
     SpecializationStatus,
 )
 from .parser.audit import extract_pdf_text, parse_audit_text
-from .jobmatch_service import skill_index
+from .jobmatch_service import elective_codes, skill_index
 from .mcf import McfUnavailable, search_jobs
 from .rulebook import list_cohorts, load_cohort
 
@@ -250,3 +251,29 @@ def jobmatch(req: JobMatchRequest) -> dict:
             raise HTTPException(status_code=502, detail=str(exc)) from exc
     index = skill_index(req.university, req.programme, req.cohort)
     return rank_jobs(index, req.courses, jobs, max_years=req.max_years, limit=req.limit)
+
+
+class RolePlanRequest(CohortRef):
+    query: str | None = Field(default=None, max_length=120)
+    jobs: list[dict] | None = Field(default=None, max_length=500)
+    taken: list[str] = Field(default_factory=list, max_length=80)
+
+    @model_validator(mode="after")
+    def _need_source(self) -> "RolePlanRequest":
+        if not self.query and not self.jobs:
+            raise ValueError("give either `query` (live MyCareersFuture search) or `jobs`")
+        return self
+
+
+@app.post("/jobmatch/plan")
+def jobmatch_plan(req: RolePlanRequest) -> dict:
+    jobs = list(req.jobs or [])
+    if req.query:
+        try:
+            jobs += search_jobs(req.query, limit=50)
+        except McfUnavailable as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+    bundle = load_cohort(req.university, req.programme, req.cohort)
+    index = skill_index(req.university, req.programme, req.cohort)
+    specs = (bundle.get("specializations") or {}).get("specializations", [])
+    return plan_for_role(index, jobs, req.taken, specs, suggestable=elective_codes(bundle))
