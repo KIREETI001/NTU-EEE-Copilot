@@ -2359,7 +2359,7 @@
             "EE4080",
             "EE3279"
           ],
-          "ineligible_courses_confidence": "verified",
+          "ineligible_courses_confidence": "unverified",
           "eligibility": {
             "eligible": "All undergraduate students",
             "excluded_students": [
@@ -2400,6 +2400,7 @@
         "honours": {
           "confidence": "verified",
           "nomenclature_effective": "AY2017-18",
+          "engineering_fyp_rule_confidence": "unverified",
           "engineering_fyp_rule": {
             "applies_to": [
               "Honours (Highest Distinction)"
