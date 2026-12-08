@@ -19,7 +19,7 @@ const REPO = join(__dirname, "..");
 const RULEBOOK = join(REPO, "rulebook");
 const OUT = join(REPO, "apps", "explorer", "public", "rulebook.json");
 
-const FILES = ["meta", "degree", "grading", "specializations", "admissions", "careers"];
+const FILES = ["meta", "degree", "grading", "specializations", "admissions", "careers", "skills"];
 
 function dirs(p) {
   return readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory());

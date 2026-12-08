@@ -1293,6 +1293,676 @@
             }
           }
         }
+      },
+      "skills": {
+        "skills": {
+          "confidence": "unverified",
+          "list": [
+            {
+              "id": "circuit-analysis",
+              "label": "Circuit analysis",
+              "aliases": [
+                "circuit analysis",
+                "circuit design",
+                "circuits"
+              ]
+            },
+            {
+              "id": "analog-design",
+              "label": "Analog circuit design",
+              "aliases": [
+                "analog circuit",
+                "analogue circuit",
+                "analog design",
+                "analog ic",
+                "op-amp",
+                "opamp",
+                "amplifier design"
+              ]
+            },
+            {
+              "id": "digital-design",
+              "label": "Digital logic & HDL",
+              "aliases": [
+                "digital design",
+                "digital logic",
+                "verilog",
+                "vhdl",
+                "systemverilog",
+                "fpga",
+                "rtl"
+              ]
+            },
+            {
+              "id": "ic-design",
+              "label": "IC / VLSI design",
+              "aliases": [
+                "ic design",
+                "vlsi",
+                "asic",
+                "chip design",
+                "layout design",
+                "cadence",
+                "mixed-signal",
+                "mixed signal"
+              ]
+            },
+            {
+              "id": "rf",
+              "label": "RF circuits & systems",
+              "aliases": [
+                "rf design",
+                "radio frequency",
+                "rf engineer",
+                "rfic",
+                "antenna",
+                "microwave"
+              ]
+            },
+            {
+              "id": "semiconductor",
+              "label": "Semiconductor devices & process",
+              "aliases": [
+                "semiconductor",
+                "wafer",
+                "fab",
+                "device physics",
+                "process engineer",
+                "process integration",
+                "lithography",
+                "etch",
+                "cmp",
+                "yield"
+              ]
+            },
+            {
+              "id": "tcad",
+              "label": "Device simulation / TCAD",
+              "aliases": [
+                "tcad",
+                "device simulation",
+                "parameter extraction",
+                "spice model"
+              ]
+            },
+            {
+              "id": "packaging",
+              "label": "IC packaging",
+              "aliases": [
+                "packaging",
+                "assembly and test",
+                "osat",
+                "wire bond",
+                "flip chip"
+              ]
+            },
+            {
+              "id": "power-electronics",
+              "label": "Power electronics",
+              "aliases": [
+                "power electronics",
+                "power converter",
+                "dc-dc",
+                "dc/dc",
+                "ac/dc",
+                "inverter",
+                "buck",
+                "boost converter",
+                "pfc",
+                "motor drive",
+                "drives"
+              ]
+            },
+            {
+              "id": "power-systems",
+              "label": "Power systems & grid",
+              "aliases": [
+                "power system",
+                "power systems",
+                "grid",
+                "substation",
+                "switchgear",
+                "protection relay",
+                "distribution network",
+                "transmission",
+                "high voltage",
+                "electrical installation"
+              ]
+            },
+            {
+              "id": "renewable-energy",
+              "label": "Renewable / clean energy",
+              "aliases": [
+                "renewable",
+                "solar",
+                "photovoltaic",
+                "energy storage",
+                "battery",
+                "clean energy",
+                "microgrid",
+                "electrification"
+              ]
+            },
+            {
+              "id": "control-systems",
+              "label": "Control systems",
+              "aliases": [
+                "control system",
+                "control systems",
+                "control algorithm",
+                "pid",
+                "feedback control",
+                "control engineer",
+                "plc",
+                "scada",
+                "dcs",
+                "process control"
+              ]
+            },
+            {
+              "id": "robotics",
+              "label": "Robotics & automation",
+              "aliases": [
+                "robotics",
+                "robot",
+                "automation",
+                "ros",
+                "motion control",
+                "mechatronics"
+              ]
+            },
+            {
+              "id": "embedded",
+              "label": "Embedded systems & firmware",
+              "aliases": [
+                "embedded",
+                "firmware",
+                "microcontroller",
+                "mcu",
+                "rtos",
+                "arm cortex",
+                "stm32",
+                "embedded c"
+              ]
+            },
+            {
+              "id": "dsp",
+              "label": "Digital signal processing",
+              "aliases": [
+                "signal processing",
+                "dsp",
+                "filter design",
+                "fft"
+              ]
+            },
+            {
+              "id": "communications",
+              "label": "Communication systems",
+              "aliases": [
+                "communication system",
+                "communications",
+                "modulation",
+                "telecommunication",
+                "telecom",
+                "5g",
+                "lte",
+                "wireless",
+                "baseband"
+              ]
+            },
+            {
+              "id": "optical",
+              "label": "Photonics & optical comms",
+              "aliases": [
+                "photonics",
+                "optical",
+                "optics",
+                "laser",
+                "fibre",
+                "fiber"
+              ]
+            },
+            {
+              "id": "networking",
+              "label": "Computer networking",
+              "aliases": [
+                "networking",
+                "network engineer",
+                "tcp/ip",
+                "routing",
+                "switching",
+                "cisco",
+                "ccna",
+                "lan",
+                "wan",
+                "sd-wan"
+              ]
+            },
+            {
+              "id": "machine-learning",
+              "label": "Machine learning",
+              "aliases": [
+                "machine learning",
+                "deep learning",
+                "neural network",
+                "pytorch",
+                "tensorflow",
+                "scikit-learn",
+                "artificial intelligence",
+                "data mining",
+                "pattern recognition"
+              ]
+            },
+            {
+              "id": "computer-vision",
+              "label": "Computer vision & imaging",
+              "aliases": [
+                "computer vision",
+                "image processing",
+                "opencv",
+                "imaging",
+                "video analytics"
+              ]
+            },
+            {
+              "id": "nlp",
+              "label": "Natural language processing",
+              "aliases": [
+                "natural language processing",
+                "nlp",
+                "llm",
+                "large language model"
+              ]
+            },
+            {
+              "id": "data-analysis",
+              "label": "Data analysis & statistics",
+              "aliases": [
+                "data analysis",
+                "data analytics",
+                "statistics",
+                "statistical",
+                "probability",
+                "sql",
+                "pandas"
+              ]
+            },
+            {
+              "id": "software-eng",
+              "label": "Software engineering",
+              "aliases": [
+                "software engineering",
+                "software development",
+                "object oriented",
+                "git",
+                "agile",
+                "unit test"
+              ]
+            },
+            {
+              "id": "web-dev",
+              "label": "Web development",
+              "aliases": [
+                "web application",
+                "web development",
+                "javascript",
+                "typescript",
+                "react",
+                "frontend",
+                "backend",
+                "rest api"
+              ]
+            },
+            {
+              "id": "databases",
+              "label": "Databases",
+              "aliases": [
+                "database",
+                "sql",
+                "postgresql",
+                "mysql",
+                "nosql"
+              ]
+            },
+            {
+              "id": "cybersecurity",
+              "label": "Information security",
+              "aliases": [
+                "cybersecurity",
+                "cyber security",
+                "information security",
+                "encryption",
+                "penetration testing",
+                "iso 27001"
+              ]
+            },
+            {
+              "id": "computer-arch",
+              "label": "Computer architecture",
+              "aliases": [
+                "computer architecture",
+                "cpu architecture",
+                "risc-v",
+                "processor design"
+              ]
+            },
+            {
+              "id": "iot-cps",
+              "label": "IoT / cyber-physical systems",
+              "aliases": [
+                "iot",
+                "internet of things",
+                "cyber-physical",
+                "sensor network",
+                "edge device"
+              ]
+            },
+            {
+              "id": "biomedical",
+              "label": "Biomedical instrumentation",
+              "aliases": [
+                "biomedical",
+                "medical device",
+                "medical devices",
+                "biosensor",
+                "physiological",
+                "ecg",
+                "eeg"
+              ]
+            },
+            {
+              "id": "electromagnetics",
+              "label": "Electromagnetics / EMC",
+              "aliases": [
+                "electromagnetic",
+                "emc",
+                "emi",
+                "signal integrity",
+                "electromagnetics"
+              ]
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "aliases": [
+                "python"
+              ]
+            },
+            {
+              "id": "matlab",
+              "label": "MATLAB / Simulink",
+              "aliases": [
+                "matlab",
+                "simulink"
+              ]
+            },
+            {
+              "id": "project-delivery",
+              "label": "Engineering project delivery",
+              "aliases": [
+                "project management",
+                "prototyping",
+                "product development",
+                "design review"
+              ]
+            }
+          ]
+        },
+        "course_skills": {
+          "confidence": "unverified",
+          "map": {
+            "EE2101": [
+              "circuit-analysis"
+            ],
+            "EE2102": [
+              "analog-design",
+              "circuit-analysis"
+            ],
+            "EE2103": [
+              "semiconductor"
+            ],
+            "IE2107": [
+              "matlab"
+            ],
+            "IE2108": [
+              "software-eng",
+              "python"
+            ],
+            "IE2110": [
+              "dsp"
+            ],
+            "EE2073": [
+              "project-delivery",
+              "embedded"
+            ],
+            "EE3101": [
+              "electromagnetics",
+              "rf"
+            ],
+            "EE3180": [
+              "project-delivery",
+              "embedded"
+            ],
+            "EE3279": [
+              "project-delivery"
+            ],
+            "EE3011": [
+              "control-systems",
+              "matlab"
+            ],
+            "EE3013": [
+              "semiconductor"
+            ],
+            "EE3015": [
+              "power-systems",
+              "power-electronics"
+            ],
+            "EE3018": [
+              "optical"
+            ],
+            "EE3019": [
+              "ic-design",
+              "analog-design"
+            ],
+            "IE3012": [
+              "communications"
+            ],
+            "IE3014": [
+              "dsp",
+              "matlab"
+            ],
+            "IE3017": [
+              "networking"
+            ],
+            "IE3102": [
+              "embedded"
+            ],
+            "EE4227": [
+              "control-systems",
+              "project-delivery"
+            ],
+            "EE4228": [
+              "machine-learning",
+              "control-systems"
+            ],
+            "EE4268": [
+              "robotics",
+              "control-systems"
+            ],
+            "EE4273": [
+              "control-systems",
+              "embedded"
+            ],
+            "EE4285": [
+              "machine-learning"
+            ],
+            "EE6225": [
+              "control-systems"
+            ],
+            "EE4323": [
+              "ic-design",
+              "analog-design"
+            ],
+            "EE4324": [
+              "rf",
+              "ic-design"
+            ],
+            "EE4341": [
+              "analog-design"
+            ],
+            "EE4343": [
+              "rf",
+              "analog-design"
+            ],
+            "EE4344": [
+              "ic-design",
+              "digital-design"
+            ],
+            "EE6309": [
+              "ic-design",
+              "digital-design"
+            ],
+            "EE4523": [
+              "power-systems",
+              "project-delivery"
+            ],
+            "EE4524": [
+              "renewable-energy",
+              "power-electronics"
+            ],
+            "EE4530": [
+              "power-systems",
+              "control-systems"
+            ],
+            "EE4532": [
+              "power-electronics"
+            ],
+            "EE4533": [
+              "power-systems"
+            ],
+            "EE4534": [
+              "power-systems",
+              "renewable-energy"
+            ],
+            "EE4535": [
+              "power-systems",
+              "renewable-energy",
+              "data-analysis"
+            ],
+            "EE4623": [
+              "tcad",
+              "semiconductor"
+            ],
+            "EE4624": [
+              "tcad",
+              "ic-design"
+            ],
+            "EE4645": [
+              "semiconductor"
+            ],
+            "EE4647": [
+              "semiconductor"
+            ],
+            "EE6601": [
+              "semiconductor"
+            ],
+            "EE6610": [
+              "packaging",
+              "semiconductor"
+            ],
+            "EE4903": [
+              "biomedical"
+            ],
+            "EE4904": [
+              "biomedical"
+            ],
+            "EE6301": [
+              "biomedical",
+              "iot-cps"
+            ],
+            "BG3104": [
+              "biomedical",
+              "computer-vision"
+            ],
+            "BG3105": [
+              "biomedical"
+            ],
+            "IE4120": [
+              "optical",
+              "communications"
+            ],
+            "IE4129": [
+              "communications",
+              "rf"
+            ],
+            "IE4154": [
+              "communications",
+              "dsp"
+            ],
+            "IE4155": [
+              "communications",
+              "networking"
+            ],
+            "EE6108": [
+              "networking"
+            ],
+            "EE6111": [
+              "communications"
+            ],
+            "IE4001": [
+              "software-eng"
+            ],
+            "IE4424": [
+              "machine-learning",
+              "python"
+            ],
+            "IE4476": [
+              "computer-vision"
+            ],
+            "IE4483": [
+              "machine-learning",
+              "data-analysis"
+            ],
+            "IE4491": [
+              "data-analysis"
+            ],
+            "IE4497": [
+              "machine-learning"
+            ],
+            "EE6403": [
+              "networking",
+              "software-eng"
+            ],
+            "EE6405": [
+              "nlp",
+              "machine-learning"
+            ],
+            "EE6427": [
+              "computer-vision",
+              "dsp"
+            ],
+            "IE4727": [
+              "web-dev",
+              "databases"
+            ],
+            "IE4728": [
+              "networking"
+            ],
+            "IE4756": [
+              "computer-arch"
+            ],
+            "IE4757": [
+              "iot-cps",
+              "embedded"
+            ],
+            "IE4758": [
+              "cybersecurity"
+            ],
+            "IE4791": [
+              "databases"
+            ]
+          }
+        }
       }
     }
   }

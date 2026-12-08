@@ -15,13 +15,14 @@ import os
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from .engine import (
     check_specialization,
     classify_honours,
     compute_cgpa,
     plan_specialization,
+    rank_jobs,
     quota_status,
     simulate_fgo,
     suggest_fgo_candidates,
@@ -38,6 +39,8 @@ from .models import (
     SpecializationStatus,
 )
 from .parser.audit import extract_pdf_text, parse_audit_text
+from .jobmatch_service import skill_index
+from .mcf import McfUnavailable, search_jobs
 from .rulebook import list_cohorts, load_cohort
 
 app = FastAPI(title="NTU EEE Co-Pilot Engine", version="0.1.0")
@@ -218,3 +221,32 @@ async def parse_audit(
     except Exception as exc:  # noqa: BLE001 - any pdf failure is a client error
         raise HTTPException(status_code=422, detail=f"Could not read the PDF: {exc}")
     return parse_audit_text(text, gpa_scale=grading["gpa_scale"])
+
+
+# --- Job matching (prototype) -------------------------------------------------
+# Courses arrive in the request and are never stored or logged. No grades.
+
+class JobMatchRequest(CohortRef):
+    courses: list[str] = Field(min_length=1, max_length=80)
+    query: str | None = Field(default=None, max_length=120)
+    jobs: list[dict] | None = Field(default=None, max_length=500)
+    max_years: int | None = Field(default=2, ge=0, le=30)
+    limit: int = Field(default=20, ge=1, le=100)
+
+    @model_validator(mode="after")
+    def _need_source(self) -> "JobMatchRequest":
+        if not self.query and not self.jobs:
+            raise ValueError("give either `query` (live MyCareersFuture search) or `jobs`")
+        return self
+
+
+@app.post("/jobmatch")
+def jobmatch(req: JobMatchRequest) -> dict:
+    jobs = list(req.jobs or [])
+    if req.query:
+        try:
+            jobs += search_jobs(req.query, limit=50)
+        except McfUnavailable as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+    index = skill_index(req.university, req.programme, req.cohort)
+    return rank_jobs(index, req.courses, jobs, max_years=req.max_years, limit=req.limit)
