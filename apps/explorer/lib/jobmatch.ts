@@ -33,6 +33,11 @@ export interface SkillIndex {
 const W_TITLE = 3.0;
 const W_TAG = 1.5;
 const W_BODY = 1.0;
+// An ad where we recognise only one or two skills shouldn't score 100%.
+const UNDERSTOOD_FLOOR = 6.0;
+// "min. 8 years' experience", "3+ years of experience", "experience of 5 years".
+const YEARS_RE =
+  /(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\b[^.]{0,40}?experience|experience[^.]{0,30}?(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\b/g;
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const aliasPattern = (a: string) => new RegExp(`(?<![a-z0-9])${escapeRe(a.toLowerCase())}(?![a-z0-9])`);
@@ -90,6 +95,27 @@ const decode = (s: string) =>
     .replace(/&#39;|&rsquo;|&lsquo;/g, "'");
 const plain = (t?: string | null) => decode((t ?? "").replace(/<[^>]+>/g, " ")).toLowerCase();
 
+export function effectiveYears(job: McfJob): number | null {
+  const field = typeof job.minimumYearsExperience === "number" ? job.minimumYearsExperience : null;
+  const found = [...plain(job.description).matchAll(YEARS_RE)].map((m) => Number(m[1] ?? m[2])).filter((y) => y <= 25);
+  const vals = [field, found.length ? Math.min(...found) : null].filter((v): v is number => v !== null);
+  return vals.length ? Math.max(...vals) : null;
+}
+
+export function dedupeJobs(jobs: McfJob[]): McfJob[] {
+  const seen = new Set<string>();
+  return jobs.filter((j) => {
+    const k = JSON.stringify([
+      (j.title ?? "").toLowerCase().split(/\s+/).filter(Boolean).join(" "),
+      (j.postedCompany?.name ?? "").trim().toLowerCase(),
+      j.salary?.minimum ?? null,
+    ]);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 export function demandedSkills(index: SkillIndex, job: McfJob): Record<string, number> {
   const title = plain(job.title);
   const body = plain(job.description);
@@ -146,11 +172,11 @@ export function scoreJob(
       gaps.push({ skill: sid, label, weight: w, taughtBy: teaches(index, sid) });
     }
   }
-  const coverage = total ? matched.reduce((a, m) => a + m.weight, 0) / total : 0;
-  const years = job.minimumYearsExperience;
-  const tooSenior = maxYears !== null && typeof years === "number" && years > maxYears;
-  let score = coverage * (tooSenior ? 0.35 : 1);
-  if (total < 2) score *= 0.5;
+  const have = matched.reduce((a, m) => a + m.weight, 0);
+  const coverage = total ? have / total : 0;
+  const years = effectiveYears(job);
+  const tooSenior = maxYears !== null && years !== null && years > maxYears;
+  const score = (have / Math.max(total, UNDERSTOOD_FLOOR)) * (tooSenior ? 0.35 : 1);
   return {
     uuid: job.uuid,
     title: job.title,
@@ -169,7 +195,7 @@ export function scoreJob(
 
 export function rankJobs(index: SkillIndex, courses: string[], jobs: McfJob[], maxYears: number | null = 2, limit = 20) {
   const profile = profileFromCourses(index, courses);
-  const scored = jobs.map((j) => scoreJob(index, profile, j, maxYears));
+  const scored = dedupeJobs(jobs).map((j) => scoreJob(index, profile, j, maxYears));
   scored.sort((a, b) => b.score - a.score || (a.minYears ?? 0) - (b.minYears ?? 0));
   const top = scored.slice(0, limit);
   const counts: Record<string, number> = {};
@@ -203,9 +229,10 @@ export function planForRole(
 ) {
   const takenSet = new Set(taken.map((c) => c.trim().toUpperCase()).filter(Boolean));
   const have = profileFromCourses(index, [...takenSet]).evidence;
-  const n = jobs.length;
+  const unique = dedupeJobs(jobs);
+  const n = unique.length;
   const freq: Record<string, number> = {};
-  for (const j of jobs) for (const sid of Object.keys(demandedSkills(index, j))) freq[sid] = (freq[sid] ?? 0) + 1;
+  for (const j of unique) for (const sid of Object.keys(demandedSkills(index, j))) freq[sid] = (freq[sid] ?? 0) + 1;
   const demand: Record<string, number> = {};
   if (n) for (const [sid, c] of Object.entries(freq)) demand[sid] = c / n;
 

@@ -122,3 +122,38 @@ def test_matches_golden_file_shared_with_explorer(index):
                          suggestable=elective_codes(b))
     assert [c["code"] for c in plan["suggested_courses"]] == golden["plan_courses"]
     assert [s["slug"] for s in plan["specializations"]] == golden["plan_specs"]
+
+
+YEARS_CASES = [
+    ("min. 8 years’ experience in the same industry", 1, 8),
+    ("3+ years of experience designing converters", 2, 3),
+    ("Experience: 2-4 years", 0, 2),
+    ("more than 100 years in existence", 1, 1),
+    ("fresh graduates welcome", None, None),
+]
+
+
+@pytest.mark.parametrize("text,field,expected", YEARS_CASES)
+def test_effective_years_reads_the_ad_text(text, field, expected):
+    from app.engine.jobmatch import effective_years
+    assert effective_years({"description": text, "minimumYearsExperience": field}) == expected
+
+
+def test_reposted_duplicates_are_collapsed(index):
+    dup = dict(JOBS[1], uuid="repost-of-0002")
+    out = rank_jobs(index, POWER_GRAD, JOBS + [dup])
+    assert len(out["results"]) == len(JOBS)
+
+
+def test_thin_ads_cannot_score_100(index):
+    thin = {"uuid": "thin", "title": "Engineer", "description": "Knowledge of power systems.",
+            "skills": [], "minimumYearsExperience": 0}
+    r = rank_jobs(index, POWER_GRAD, [thin])["results"][0]
+    assert r["coverage"] == 1.0 and r["score"] < 0.5
+
+
+def test_soft_skill_and_idiom_false_positives_are_gone(index):
+    ad = {"title": "Software Engineer", "skills": [{"skill": "Great communications skills"}],
+          "description": "Our team is laser focused. Drives innovation. Network of partners."}
+    d = demanded_skills(index, ad)
+    assert not ({"communications", "optical", "power-electronics"} & d.keys())

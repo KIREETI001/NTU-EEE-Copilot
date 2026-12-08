@@ -23,7 +23,17 @@ _WEIGHT_TITLE = 3.0
 _WEIGHT_TAG = 1.5
 _WEIGHT_BODY = 1.0
 
+# An ad where we recognise only one or two skills shouldn't score 100%: the
+# denominator is at least this much skill-weight (about two title-level skills).
+_UNDERSTOOD_FLOOR = 6.0
+
 _TAG_RE = re.compile(r"<[^>]+>")
+# "min. 8 years' experience", "3+ years of experience", "experience of 5 years".
+# MCF's minimumYearsExperience field often disagrees with the ad text.
+_YEARS_RE = re.compile(
+    r"(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\b[^.]{0,40}?experience"
+    r"|experience[^.]{0,30}?(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)\b"
+)
 
 
 @dataclass(frozen=True)
@@ -90,6 +100,34 @@ def _plain(text: str | None) -> str:
     return html.unescape(_TAG_RE.sub(" ", text or "")).lower()
 
 
+def effective_years(job: dict) -> int | None:
+    """The larger of MCF's field and what the ad text asks for (it often says more)."""
+    field_years = job.get("minimumYearsExperience")
+    text = _plain(job.get("description"))
+    found = [int(a or b) for a, b in _YEARS_RE.findall(text)]
+    found = [y for y in found if y <= 25]
+    vals = [y for y in [field_years if isinstance(field_years, (int, float)) else None,
+                        min(found) if found else None] if y is not None]
+    return int(max(vals)) if vals else None
+
+
+def _dedupe_key(job: dict) -> tuple:
+    company = ((job.get("postedCompany") or {}).get("name") or "").strip().lower()
+    salary = (job.get("salary") or {}).get("minimum")
+    return (" ".join((job.get("title") or "").lower().split()), company, salary)
+
+
+def dedupe_jobs(jobs: list[dict]) -> list[dict]:
+    """Agencies repost the same ad under new ids; keep the first of each."""
+    seen, out = set(), []
+    for j in jobs:
+        k = _dedupe_key(j)
+        if k not in seen:
+            seen.add(k)
+            out.append(j)
+    return out
+
+
 def demanded_skills(index: SkillIndex, job: dict) -> dict[str, float]:
     """skill_id -> weight, from the posting's title, MCF skill tags and description.
 
@@ -131,13 +169,12 @@ def score_job(index: SkillIndex, profile: dict, job: dict, max_years: int | None
         else:
             gaps.append({"skill": sid, "label": label, "weight": w,
                          "taught_by": index.teaches(sid)})
-    coverage = (sum(m["weight"] for m in matched) / total) if total else 0.0
+    have = sum(m["weight"] for m in matched)
+    coverage = (have / total) if total else 0.0
 
-    years = job.get("minimumYearsExperience")
-    too_senior = max_years is not None and isinstance(years, (int, float)) and years > max_years
-    score = coverage * (0.35 if too_senior else 1.0)
-    if total < 2:  # we barely understood the ad: don't let 1/1 look like a perfect fit
-        score *= 0.5
+    years = effective_years(job)
+    too_senior = max_years is not None and years is not None and years > max_years
+    score = (have / max(total, _UNDERSTOOD_FLOOR)) * (0.35 if too_senior else 1.0)
 
     salary = job.get("salary") or {}
     company = (job.get("postedCompany") or {}).get("name")
@@ -160,7 +197,7 @@ def score_job(index: SkillIndex, profile: dict, job: dict, max_years: int | None
 def rank_jobs(index: SkillIndex, courses: list[str], jobs: list[dict],
               max_years: int | None = 2, limit: int = 20) -> dict:
     profile = profile_from_courses(index, courses)
-    scored = [score_job(index, profile, j, max_years) for j in jobs]
+    scored = [score_job(index, profile, j, max_years) for j in dedupe_jobs(jobs)]
     scored.sort(key=lambda r: (-r["score"], r["min_years_experience"] or 0))
 
     # Gaps that recur across the top results are the ones worth closing.
@@ -202,6 +239,7 @@ def plan_for_role(index: SkillIndex, jobs: list[dict], taken: list[str] | None =
     """
     taken_set = {c.strip().upper() for c in (taken or []) if c.strip()}
     have = profile_from_courses(index, list(taken_set))["evidence"]
+    jobs = dedupe_jobs(jobs)
     n = len(jobs)
     freq: dict[str, int] = {}
     for j in jobs:

@@ -23,23 +23,23 @@ skills:
     - { id: rf,                 label: "RF circuits & systems",     aliases: ["rf design", "radio frequency", "rf engineer", "rfic", "antenna", "microwave"] }
     - { id: semiconductor,      label: "Semiconductor devices & process", aliases: ["semiconductor", "wafer", "fab", "device physics", "process engineer", "process integration", "lithography", "etch", "cmp", "yield"] }
     - { id: tcad,               label: "Device simulation / TCAD",  aliases: ["tcad", "device simulation", "parameter extraction", "spice model"] }
-    - { id: packaging,          label: "IC packaging",              aliases: ["packaging", "assembly and test", "osat", "wire bond", "flip chip"] }
-    - { id: power-electronics,  label: "Power electronics",         aliases: ["power electronics", "power converter", "dc-dc", "dc/dc", "ac/dc", "inverter", "buck", "boost converter", "pfc", "motor drive", "drives"] }
+    - { id: packaging,          label: "IC packaging",              aliases: ["ic packaging", "semiconductor packaging", "advanced packaging", "assembly and test", "osat", "wire bond", "flip chip"] }
+    - { id: power-electronics,  label: "Power electronics",         aliases: ["power electronics", "power converter", "dc-dc", "dc/dc", "ac/dc", "inverter", "buck", "boost converter", "pfc", "motor drive", "motor drives", "variable frequency drive", "vfd", "electrical drives"] }
     - { id: power-systems,      label: "Power systems & grid",      aliases: ["power system", "power systems", "grid", "substation", "switchgear", "protection relay", "distribution network", "transmission", "high voltage", "electrical installation"] }
     - { id: renewable-energy,   label: "Renewable / clean energy",  aliases: ["renewable", "solar", "photovoltaic", "energy storage", "battery", "clean energy", "microgrid", "electrification"] }
     - { id: control-systems,    label: "Control systems",           aliases: ["control system", "control systems", "control algorithm", "pid", "feedback control", "control engineer", "plc", "scada", "dcs", "process control"] }
-    - { id: robotics,           label: "Robotics & automation",     aliases: ["robotics", "robot", "automation", "ros", "motion control", "mechatronics"] }
+    - { id: robotics,           label: "Robotics & automation",     aliases: ["robotics", "robot", "robotic", "industrial automation", "factory automation", "ros", "motion control", "mechatronics"] }
     - { id: embedded,           label: "Embedded systems & firmware", aliases: ["embedded", "firmware", "microcontroller", "mcu", "rtos", "arm cortex", "stm32", "embedded c"] }
     - { id: dsp,                label: "Digital signal processing", aliases: ["signal processing", "dsp", "filter design", "fft"] }
-    - { id: communications,     label: "Communication systems",     aliases: ["communication system", "communications", "modulation", "telecommunication", "telecom", "5g", "lte", "wireless", "baseband"] }
-    - { id: optical,            label: "Photonics & optical comms", aliases: ["photonics", "optical", "optics", "laser", "fibre", "fiber"] }
-    - { id: networking,         label: "Computer networking",       aliases: ["networking", "network engineer", "tcp/ip", "routing", "switching", "cisco", "ccna", "lan", "wan", "sd-wan"] }
+    - { id: communications,     label: "Communication systems",     aliases: ["communication system", "communication systems", "communications engineer", "modulation", "telecommunication", "telecommunications", "telecom", "5g", "lte", "wireless communication", "wireless communications", "wireless system", "baseband"] }
+    - { id: optical,            label: "Photonics & optical comms", aliases: ["photonics", "optical communication", "optical fibre", "optical fiber", "fibre optic", "fiber optic", "optoelectronics", "laser diode", "silicon photonics"] }
+    - { id: networking,         label: "Computer networking",       aliases: ["networking", "network engineer", "tcp/ip", "ip routing", "network switching", "cisco", "ccna", "lan", "wan", "sd-wan", "firewall"] }
     - { id: machine-learning,   label: "Machine learning",          aliases: ["machine learning", "deep learning", "neural network", "pytorch", "tensorflow", "scikit-learn", "artificial intelligence", "data mining", "pattern recognition"] }
     - { id: computer-vision,    label: "Computer vision & imaging", aliases: ["computer vision", "image processing", "opencv", "imaging", "video analytics"] }
     - { id: nlp,                label: "Natural language processing", aliases: ["natural language processing", "nlp", "llm", "large language model"] }
     - { id: data-analysis,      label: "Data analysis & statistics", aliases: ["data analysis", "data analytics", "statistics", "statistical", "probability", "sql", "pandas"] }
     - { id: software-eng,       label: "Software engineering",      aliases: ["software engineering", "software development", "object oriented", "git", "agile", "unit test"] }
-    - { id: web-dev,            label: "Web development",           aliases: ["web application", "web development", "javascript", "typescript", "react", "frontend", "backend", "rest api"] }
+    - { id: web-dev,            label: "Web development",           aliases: ["web application", "web development", "javascript", "typescript", "react", "frontend developer", "backend developer", "full stack", "rest api"] }
     - { id: databases,          label: "Databases",                 aliases: ["database", "sql", "postgresql", "mysql", "nosql"] }
     - { id: cybersecurity,      label: "Information security",      aliases: ["cybersecurity", "cyber security", "information security", "encryption", "penetration testing", "iso 27001"] }
     - { id: computer-arch,      label: "Computer architecture",     aliases: ["computer architecture", "cpu architecture", "risc-v", "processor design"] }
