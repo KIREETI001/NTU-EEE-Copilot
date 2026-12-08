@@ -47,7 +47,7 @@ def test_power_grad_ranks_grad_power_job_first_and_flags_senior(index):
     senior = next(r for r in out["results"] if r["uuid"] == JOBS[0]["uuid"])
     assert senior["too_senior"] is True
     pe = next(m for m in senior["matched"] if m["skill"] == "power-electronics")
-    assert "EE4532" in pe["courses"] and "Power Electronics and Drives" in pe["resume_line"]
+    assert "EE4532" in pe["courses"] and "Power Electronics & Drives" in pe["resume_line"]
 
 
 def test_gaps_point_to_courses_that_teach_them(index):
@@ -157,3 +157,21 @@ def test_soft_skill_and_idiom_false_positives_are_gone(index):
           "description": "Our team is laser focused. Drives innovation. Network of partners."}
     d = demanded_skills(index, ad)
     assert not ({"communications", "optical", "power-electronics"} & d.keys())
+
+
+def test_ay2026_offerings_refresh_is_wired_in():
+    from app.rulebook import load_cohort
+    from app.jobmatch_service import skill_index
+
+    bundle = load_cohort("ntu", "eee", "ay2025-26")
+    offered = bundle["offerings"]["courses"]
+    mapped = bundle["skills"]["course_skills"]["map"]
+    # New AY2026-27 courses are in the skill map and carry official titles.
+    for code in ("IE4422", "EE6316", "EE6311", "EE2005", "IE2104"):
+        assert code in offered and code in mapped
+    idx = skill_index("ntu", "eee", "ay2025-26")
+    out = rank_jobs(idx, ["IE4422"], [], max_years=None)
+    assert "nlp" in out["profile"]["skills"]
+    # Every mapped course is either offered or explicitly recorded as not listed.
+    not_listed = {c["code"] for c in bundle["offerings"]["not_listed_either_year"]}
+    assert {c for c in mapped if c not in offered} <= not_listed | {"EE3279"}

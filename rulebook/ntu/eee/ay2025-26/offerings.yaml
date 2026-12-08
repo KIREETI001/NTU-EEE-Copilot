@@ -1,0 +1,136 @@
+# =============================================================================
+# Courses NTU lists for EEE students on the official "Content of Courses" page,
+# fetched 2026-12-08 for AY2025-26 (S1, S2) and AY2026-27 (S1, S2), EEE Years
+# 1-4 plus the General Education list shown to EEE students.
+# Source: https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main
+# What this vouches for: code, title, AU and the semesters a course is listed.
+# What it does NOT vouch for: whether a course counts toward a specialization
+# (that is specializations.yaml) or what skills it teaches (skills.yaml).
+# EE3279 (internship) and EE4080 (FYP) are not listed on that page.
+# =============================================================================
+source: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
+fetched_on: "2026-12-08"
+semesters_checked: ["2025_1", "2025_2", "2026_1", "2026_2"]
+confidence: "verified"
+not_listed_either_year:
+  - { code: "EE4535", note: "Specialization technical elective (Power & Energy); not on Content of Courses for AY2025-26 or AY2026-27." }
+  - { code: "IE4491", note: "Specialization technical elective (Data Intelligence & Processing); not listed AY2025-26 or AY2026-27." }
+  - { code: "IE4757", note: "Specialization technical elective (Computer Engineering); not listed AY2025-26 or AY2026-27." }
+courses:
+  BG3104: { title: "Biomedical Imaging", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  BG3105: { title: "Biomedical Instrumentation", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  CB1131: { title: "Introduction to Biomolecular Engineering", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  CC0001: { title: "Inquiry & Communication in an Interdisciplinary World", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0002: { title: "Navigating the Digital World", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0003: { title: "Ethics & Civics in a Multicultural World", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0005: { title: "Healthy Living & Wellbeing", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0006: { title: "Sustainability: Society, Economy & Environment", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0007: { title: "Science & Technology for Humanity", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CC0015: { title: "Health & Wellbeing", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CH1104: { title: "Materials & Energy Balances", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  CL0101: { title: "Silver Reach - Youth Outreach to Seniors", au: 3, offered: ["AY2025-26 S2"] }
+  CL0102: { title: "Silver Sparks - Youth Advocates for Active Ageing", au: 3, offered: ["AY2025-26 S2"] }
+  CL0103: { title: "Learning with Children through Service-Learning", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  CL0104: { title: "Engaging with Youths through Service-Learning", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  CL0105: { title: "Connecting with Seniors through Service-Learning", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  CL0106: { title: "Learning in Inclusive Communities through Service-Learning", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  CL0107: { title: "Supporting Reintegration through Service-Learning", au: 3, offered: ["AY2026-27 S2"] }
+  CL0108: { title: "Partnering Migrant Workers through Service-Learning", au: 3, offered: ["AY2026-27 S2"] }
+  CL0109: { title: "Caring for Shelter-Based Communities through S-L", au: 3, offered: ["AY2026-27 S2"] }
+  CV1011: { title: "Mechanics of Materials", au: 4, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  CV1012: { title: "Fluid Mechanics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE1071: { title: "Introduction to EEE Laboratories", au: 1, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE1102: { title: "Physics Foundation for Electrical & Electronic Engineering", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE2005: { title: "Electrical Devices & Machines", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE2073: { title: "Introduction to EEE Design & Project", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE2101: { title: "Circuit Analysis", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE2102: { title: "Analog Electronics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE2103: { title: "Semiconductor Fundamentals", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3011: { title: "Modelling & Control", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3013: { title: "Semiconductor Devices & Processing", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3015: { title: "Power Systems & Conversion", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3018: { title: "Introduction to Photonics Technologies", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE3019: { title: "Integrated Electronics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3101: { title: "Engineering Electromagnetics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE3180: { title: "Design & Innovation Project", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE4227: { title: "Control Engineering Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4228: { title: "Intelligent Systems Design", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4268: { title: "Robotics & Automation", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4273: { title: "Digital Control Systems", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4285: { title: "Computational Intelligence", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4323: { title: "Mixed-Signal IC Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4324: { title: "Radio Frequency Integrated System Design", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4341: { title: "Advanced Analog Circuits", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4343: { title: "Radio Frequency Circuits", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4344: { title: "Analysis & Design of Integrated Circuits", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4523: { title: "Power Engineering Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4524: { title: "Design of Clean Energy Systems", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4530: { title: "Power System Analysis & Control", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4532: { title: "Power Electronics & Drives", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4533: { title: "Power Apparatus & System Protection", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4534: { title: "Modern Distribution Systems with Renewable Resources", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4623: { title: "CMOS Process & Device Simulation", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4624: { title: "Device Parameter Extraction & Layout Implementation", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4645: { title: "Microfabrication Engineering", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE4647: { title: "Microelectronic Devices", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4903: { title: "Physiological Systems Analysis", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE4904: { title: "Biomedical Instrumentation", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE6108: { title: "Computer Networks", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S1"] }
+  EE6111: { title: "5G Communication & Beyond", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE6225: { title: "Multivariable Control Systems Analysis & Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE6301: { title: "Smart Biosensors & Systems for Healthcare", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1"] }
+  EE6309: { title: "VLSI Systems", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE6311: { title: "Integrated Nanophotonic Devices", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE6316: { title: "Integrated Circuits for AI", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EE6403: { title: "Distributed Multimedia Systems", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE6405: { title: "Natural Language Processing", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EE6427: { title: "Video Signal Processing", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  EE6601: { title: "Advanced Wafer Processing", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S2"] }
+  EE6610: { title: "Integrated Circuit (IC) Packaging", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  EG1001: { title: "Engineers in Society", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  EG2810: { title: "Mathematics a", au: 4, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  ES4304: { title: "Eyes on Earth - Satellite Remote Sensing", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  ET0001: { title: "Enterprise & Innovation", au: 1, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1"] }
+  FE1073: { title: "An Introduction to Engineering & Practices", au: 1, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  GC0001: { title: "Sustainability: Seeing through the Haze", au: 1, offered: ["AY2025-26 S1"] }
+  HW0001: { title: "Introduction to Academic Communication", au: 0, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  HW0288: { title: "Engineering Communication", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  HY0001: { title: "Ethics & Moral Reasoning", au: 1, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1"] }
+  IE0005: { title: "Introduction to Data Science & Artificial Intelligence", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE1005: { title: "From Computational Thinking to Programming", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE2104: { title: "Digital Electronics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE2106: { title: "Engineering Mathematics I", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE2107: { title: "Engineering Mathematics II", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE2108: { title: "Data Structures & Algorithms in Python", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE2110: { title: "Signals & Systems", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE3012: { title: "Communication Principles", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE3014: { title: "Digital Signal Processing", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE3017: { title: "Computer Communications", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE3102: { title: "Microprocessors", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE4001: { title: "Software Engineering", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4120: { title: "Optical Communication System Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4129: { title: "Wireless System Design", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4154: { title: "Digital & Telecommunications Systems", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4155: { title: "Wireless Communications & Mobile Networks", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4422: { title: "Multimodal Large Language Models - Theory & Applications", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  IE4424: { title: "Machine Learning Design & Application", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4476: { title: "Image Processing & Computer Vision", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4483: { title: "Artificial Intelligence & Data Mining", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4497: { title: "Pattern Recognition & Deep Learning", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  IE4727: { title: "Web Application Design", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4728: { title: "Enterprise Network Design", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4756: { title: "Computer Architecture", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  IE4758: { title: "Information Security", au: 3, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  IE4791: { title: "Database Systems", au: 3, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  MA2003: { title: "Introduction to Thermo-Fluids", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  MA2024: { title: "Engineering Materials & Manufacturing Processes", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  MH1810: { title: "Mathematics 1", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  MH1811: { title: "Mathematics 2", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  ML0003: { title: "Kickstart Your Career Success", au: 1, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1"] }
+  ML0004: { title: "Career Design & Workplace Readiness in a Dynamic World", au: 2, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  MS1013: { title: "Materials Chemistry I", au: 2, offered: ["AY2025-26 S1", "AY2026-27 S1"] }
+  MS1014: { title: "Materials Chemistry II", au: 2, offered: ["AY2025-26 S2", "AY2026-27 S2"] }
+  NH0001: { title: "Tech-For-Good Service Learning", au: 3, offered: ["AY2026-27 S1", "AY2026-27 S2"] }
+  PH1011: { title: "Physics", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  PH1012: { title: "Physics a", au: 4, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }
+  SP0061: { title: "Science & Technology for Humanity", au: 3, offered: ["AY2025-26 S1", "AY2025-26 S2", "AY2026-27 S1", "AY2026-27 S2"] }

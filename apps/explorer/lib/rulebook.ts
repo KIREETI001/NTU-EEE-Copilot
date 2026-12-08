@@ -84,6 +84,20 @@ export function getSkills(key?: string): SkillsDoc {
   return s;
 }
 
+export interface OfferingsDoc {
+  source: string;
+  fetched_on: string;
+  semesters_checked: string[];
+  confidence: Confidence;
+  not_listed_either_year?: { code: string; note: string }[];
+  courses: Record<string, { title: string; au: number; offered: string[] }>;
+}
+
+/** Courses NTU's Content of Courses lists for EEE (offerings.yaml). Null if absent. */
+export function getOfferings(key?: string): OfferingsDoc | null {
+  return cohort(key).offerings ?? null;
+}
+
 export function getCareerForSpec(slug: string, key?: string) {
   return getCareers(key).specialization_career_map?.map?.[slug];
 }
