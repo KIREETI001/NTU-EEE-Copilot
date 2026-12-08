@@ -62,6 +62,28 @@ export function getRecognitionRules(key?: string) {
   return cohort(key).specializations.recognition_rules;
 }
 
+export function getYear3Mpes(key?: string): Course[] {
+  return cohort(key).specializations.year3_major_prescribed_electives.list;
+}
+
+export interface SkillsDoc {
+  skills: { confidence?: Confidence; list: { id: string; label: string; aliases?: string[] }[] };
+  course_skills: {
+    confidence?: Confidence;
+    map: Record<string, string[]>;
+    outline_source?: string;
+    outline_checked_on?: string;
+    outline_checked?: string[];
+    outline_not_found?: string[];
+  };
+}
+
+export function getSkills(key?: string): SkillsDoc {
+  const s = cohort(key).skills;
+  if (!s) throw new Error("skills.yaml missing for cohort");
+  return s;
+}
+
 export function getCareerForSpec(slug: string, key?: string) {
   return getCareers(key).specialization_career_map?.map?.[slug];
 }

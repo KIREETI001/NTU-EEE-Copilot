@@ -67,7 +67,16 @@ for (const uni of subdirs(RULEBOOK)) {
         specializations: load("specializations"),
         admissions: load("admissions"),
         careers: load("careers"),
+        skills: load("skills"),
       };
+
+      // skills map: every course points at a declared skill id
+      if (docs.skills) {
+        const ids = new Set((docs.skills.skills?.list ?? []).map((s) => s.id));
+        for (const [code, list] of Object.entries(docs.skills.course_skills?.map ?? {})) {
+          for (const id of list) if (!ids.has(id)) fail(key, `skills.course_skills.${code} -> unknown skill "${id}"`);
+        }
+      }
 
       // 1. the four liability-critical files must parse
       for (const name of ["meta", "degree", "grading", "specializations"]) {

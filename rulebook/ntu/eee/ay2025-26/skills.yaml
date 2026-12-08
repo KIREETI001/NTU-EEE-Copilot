@@ -1,0 +1,134 @@
+# =============================================================================
+# SKILLS MAP  —  NTU / EEE / AY2025-26   (feeds the job matcher)
+# =============================================================================
+# Course code -> employer-facing skills, plus the words job ads use for each
+# skill. NTU does not publish module-to-skill mappings, and these labels are
+# NOT yet aligned to SkillsFuture TSC codes, so every block is `unverified`.
+# Course coverage has been read from NTU's course outlines (see
+# course_skills.outline_*); the skill labels are our reading of them.
+# Never upgrade without an external mapping to check against.
+#
+# `aliases` are matched case-insensitively on word boundaries against job
+# title, description and MyCareersFuture's own skill tags. Keep aliases >= 3
+# characters and specific; short generic tokens ("ic", "ml") cause false hits.
+# =============================================================================
+
+skills:
+  confidence: "unverified"
+  list:
+    - { id: circuit-analysis,   label: "Circuit analysis",          aliases: ["circuit analysis", "circuit design", "circuits"] }
+    - { id: analog-design,      label: "Analog circuit design",     aliases: ["analog circuit", "analogue circuit", "analog design", "analog ic", "op-amp", "opamp", "amplifier design"] }
+    - { id: digital-design,     label: "Digital logic & HDL",       aliases: ["digital design", "digital logic", "verilog", "vhdl", "systemverilog", "fpga", "rtl"] }
+    - { id: ic-design,          label: "IC / VLSI design",          aliases: ["ic design", "vlsi", "asic", "chip design", "layout design", "cadence", "mixed-signal", "mixed signal"] }
+    - { id: rf,                 label: "RF circuits & systems",     aliases: ["rf design", "radio frequency", "rf engineer", "rfic", "antenna", "microwave"] }
+    - { id: semiconductor,      label: "Semiconductor devices & process", aliases: ["semiconductor", "wafer", "fab", "device physics", "process engineer", "process integration", "lithography", "etch", "cmp", "yield"] }
+    - { id: tcad,               label: "Device simulation / TCAD",  aliases: ["tcad", "device simulation", "parameter extraction", "spice model"] }
+    - { id: packaging,          label: "IC packaging",              aliases: ["packaging", "assembly and test", "osat", "wire bond", "flip chip"] }
+    - { id: power-electronics,  label: "Power electronics",         aliases: ["power electronics", "power converter", "dc-dc", "dc/dc", "ac/dc", "inverter", "buck", "boost converter", "pfc", "motor drive", "drives"] }
+    - { id: power-systems,      label: "Power systems & grid",      aliases: ["power system", "power systems", "grid", "substation", "switchgear", "protection relay", "distribution network", "transmission", "high voltage", "electrical installation"] }
+    - { id: renewable-energy,   label: "Renewable / clean energy",  aliases: ["renewable", "solar", "photovoltaic", "energy storage", "battery", "clean energy", "microgrid", "electrification"] }
+    - { id: control-systems,    label: "Control systems",           aliases: ["control system", "control systems", "control algorithm", "pid", "feedback control", "control engineer", "plc", "scada", "dcs", "process control"] }
+    - { id: robotics,           label: "Robotics & automation",     aliases: ["robotics", "robot", "automation", "ros", "motion control", "mechatronics"] }
+    - { id: embedded,           label: "Embedded systems & firmware", aliases: ["embedded", "firmware", "microcontroller", "mcu", "rtos", "arm cortex", "stm32", "embedded c"] }
+    - { id: dsp,                label: "Digital signal processing", aliases: ["signal processing", "dsp", "filter design", "fft"] }
+    - { id: communications,     label: "Communication systems",     aliases: ["communication system", "communications", "modulation", "telecommunication", "telecom", "5g", "lte", "wireless", "baseband"] }
+    - { id: optical,            label: "Photonics & optical comms", aliases: ["photonics", "optical", "optics", "laser", "fibre", "fiber"] }
+    - { id: networking,         label: "Computer networking",       aliases: ["networking", "network engineer", "tcp/ip", "routing", "switching", "cisco", "ccna", "lan", "wan", "sd-wan"] }
+    - { id: machine-learning,   label: "Machine learning",          aliases: ["machine learning", "deep learning", "neural network", "pytorch", "tensorflow", "scikit-learn", "artificial intelligence", "data mining", "pattern recognition"] }
+    - { id: computer-vision,    label: "Computer vision & imaging", aliases: ["computer vision", "image processing", "opencv", "imaging", "video analytics"] }
+    - { id: nlp,                label: "Natural language processing", aliases: ["natural language processing", "nlp", "llm", "large language model"] }
+    - { id: data-analysis,      label: "Data analysis & statistics", aliases: ["data analysis", "data analytics", "statistics", "statistical", "probability", "sql", "pandas"] }
+    - { id: software-eng,       label: "Software engineering",      aliases: ["software engineering", "software development", "object oriented", "git", "agile", "unit test"] }
+    - { id: web-dev,            label: "Web development",           aliases: ["web application", "web development", "javascript", "typescript", "react", "frontend", "backend", "rest api"] }
+    - { id: databases,          label: "Databases",                 aliases: ["database", "sql", "postgresql", "mysql", "nosql"] }
+    - { id: cybersecurity,      label: "Information security",      aliases: ["cybersecurity", "cyber security", "information security", "encryption", "penetration testing", "iso 27001"] }
+    - { id: computer-arch,      label: "Computer architecture",     aliases: ["computer architecture", "cpu architecture", "risc-v", "processor design"] }
+    - { id: iot-cps,            label: "IoT / cyber-physical systems", aliases: ["iot", "internet of things", "cyber-physical", "sensor network", "edge device"] }
+    - { id: biomedical,         label: "Biomedical instrumentation", aliases: ["biomedical", "medical device", "medical devices", "biosensor", "physiological", "ecg", "eeg"] }
+    - { id: electromagnetics,   label: "Electromagnetics / EMC",    aliases: ["electromagnetic", "emc", "emi", "signal integrity", "electromagnetics"] }
+    - { id: python,             label: "Python",                    aliases: ["python"] }
+    - { id: matlab,             label: "MATLAB / Simulink",         aliases: ["matlab", "simulink"] }
+    - { id: project-delivery,   label: "Engineering project delivery", aliases: ["project management", "prototyping", "product development", "design review"] }
+
+# What each course lets a graduate claim. First drafted from course titles, then
+# corrected on 2026-12-08 against NTU's official "Content of Courses" pages
+# (AY2025 S1/S2, AY2026 S1). Those pages verify what each course COVERS; turning
+# that into employer-facing skill labels is still our judgement, so the block
+# stays `unverified`. `outline_checked` lists the codes whose outline was read.
+# IE2107 (Engineering Mathematics II) is deliberately unmapped: no job-ad skill.
+course_skills:
+  confidence: "unverified"
+  outline_source: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
+  outline_checked_on: "2026-12-08"
+  outline_checked: [BG3104, BG3105, EE2073, EE2101, EE2102, EE2103, EE3011, EE3013, EE3015, EE3018, EE3019, EE3101, EE3180, EE4227, EE4228, EE4268, EE4273, EE4285, EE4323, EE4324, EE4341, EE4343, EE4344, EE4523, EE4524, EE4530, EE4532, EE4533, EE4534, EE4623, EE4624, EE4645, EE4647, EE4903, EE4904, EE6108, EE6111, EE6225, EE6301, EE6309, EE6403, EE6405, EE6427, EE6601, EE6610, IE2108, IE2110, IE3012, IE3014, IE3017, IE3102, IE4001, IE4120, IE4129, IE4154, IE4155, IE4424, IE4476, IE4483, IE4497, IE4727, IE4728, IE4756, IE4758, IE4791]
+  outline_not_found: [EE3279, EE4535, IE4491, IE4757]
+  map:
+    EE2101: [circuit-analysis]
+    EE2102: [analog-design, circuit-analysis]
+    EE2103: [semiconductor]
+    IE2108: [software-eng, python]
+    IE2110: [dsp]
+    EE2073: [project-delivery, circuit-analysis]
+    EE3101: [electromagnetics]
+    EE3180: [project-delivery]
+    EE3279: [project-delivery]
+    EE3011: [control-systems]
+    EE3013: [semiconductor]
+    EE3015: [power-systems, power-electronics]
+    EE3018: [optical]
+    EE3019: [ic-design, analog-design]
+    IE3012: [communications]
+    IE3014: [dsp]
+    IE3017: [networking]
+    IE3102: [embedded]
+    EE4227: [control-systems, embedded, power-electronics]
+    EE4228: [machine-learning, computer-vision]
+    EE4268: [robotics, control-systems]
+    EE4273: [control-systems]
+    EE4285: [machine-learning]
+    EE6225: [control-systems]
+    EE4323: [ic-design, analog-design]
+    EE4324: [rf, ic-design]
+    EE4341: [analog-design, power-electronics]
+    EE4343: [rf, analog-design]
+    EE4344: [ic-design, digital-design]
+    EE6309: [ic-design, digital-design]
+    EE4523: [power-systems, project-delivery]
+    EE4524: [renewable-energy, power-electronics]
+    EE4530: [power-systems, control-systems]
+    EE4532: [power-electronics]
+    EE4533: [power-systems]
+    EE4534: [power-systems, renewable-energy]
+    EE4535: [power-systems, renewable-energy, data-analysis]
+    EE4623: [tcad, semiconductor]
+    EE4624: [tcad, ic-design]
+    EE4645: [semiconductor]
+    EE4647: [semiconductor]
+    EE6601: [semiconductor, packaging]
+    EE6610: [packaging, semiconductor]
+    EE4903: [biomedical]
+    EE4904: [biomedical]
+    EE6301: [biomedical]
+    BG3104: [biomedical, computer-vision]
+    BG3105: [biomedical]
+    IE4120: [optical, communications]
+    IE4129: [communications, rf]
+    IE4154: [communications, dsp]
+    IE4155: [communications, networking]
+    EE6108: [networking]
+    EE6111: [communications]
+    IE4001: [software-eng]
+    IE4424: [machine-learning]
+    IE4476: [computer-vision]
+    IE4483: [machine-learning, data-analysis]
+    IE4491: [data-analysis]
+    IE4497: [machine-learning]
+    EE6403: [networking, dsp]
+    EE6405: [nlp, machine-learning, python]
+    EE6427: [computer-vision, dsp]
+    IE4727: [web-dev]
+    IE4728: [networking]
+    IE4756: [computer-arch]
+    IE4757: [iot-cps, embedded]
+    IE4758: [cybersecurity]
+    IE4791: [databases]

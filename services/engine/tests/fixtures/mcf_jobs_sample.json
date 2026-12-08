@@ -1,0 +1,39 @@
+{
+  "_note": "Item 1 is a trimmed real MyCareersFuture /v2/jobs result (fetched 2026-12-08, search 'power electronics engineer'). Items 2-3 are SYNTHETIC, written for tests; they are not real postings.",
+  "results": [
+    {
+      "uuid": "d6dd695e65983ccf9cc465a7340644f3",
+      "title": "Principal / Master Power Electronics Engineer",
+      "description": "<p>Design and develop power electronic converters including AC/DC, DC/DC such as Totem-pole PFC, LLC, Buck, Boost, Flyback.</p><ul><li>Perform calculation, simulations and modelling using tools such as LTspice, PSIM, Mathcad.</li><li>Develop control algorithms for power converters and implement them on embedded platforms.</li><li>Conduct thermal and EMI/EMC test and analysis.</li><li>Proficiency with Python scripts.</li></ul>",
+      "minimumYearsExperience": 8,
+      "skills": [
+        {"skill": "Dc-Dc Converters"}, {"skill": "Electromagnetic Compatibility"},
+        {"skill": "Boost C++"}, {"skill": "Embedded Controllers"},
+        {"skill": "Power Electronics"}, {"skill": "Electrical Engineering"}
+      ],
+      "postedCompany": {"name": "LITE-ON SINGAPORE PTE. LTD."},
+      "salary": {"minimum": null, "maximum": null},
+      "metadata": {"jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/engineering/principal-master-power-electronics-engineer-lite-on-singapore-d6dd695e65983ccf9cc465a7340644f3"}
+    },
+    {
+      "uuid": "synthetic-0002",
+      "title": "Graduate Power Systems Engineer",
+      "description": "<p>Join our grid team. Support substation design, protection relay settings and power system studies. Exposure to renewable energy integration and battery energy storage is a plus. MATLAB or Python an advantage.</p>",
+      "minimumYearsExperience": 0,
+      "skills": [{"skill": "Power Systems"}, {"skill": "Renewable Energy"}],
+      "postedCompany": {"name": "Synthetic Grid Co"},
+      "salary": {"minimum": 4200, "maximum": 5200},
+      "metadata": {"jobDetailsUrl": null}
+    },
+    {
+      "uuid": "synthetic-0003",
+      "title": "Machine Learning Engineer (Computer Vision)",
+      "description": "<p>Build deep learning models in PyTorch for image processing on edge devices. Strong Python and SQL.</p>",
+      "minimumYearsExperience": 1,
+      "skills": [{"skill": "Machine Learning"}, {"skill": "Computer Vision"}],
+      "postedCompany": {"name": "Synthetic Vision Pte Ltd"},
+      "salary": {"minimum": 5000, "maximum": 7000},
+      "metadata": {"jobDetailsUrl": null}
+    }
+  ]
+}
