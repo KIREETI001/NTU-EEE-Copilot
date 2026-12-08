@@ -35,7 +35,14 @@
             "url": "https://www.ntu.edu.sg/media/docs/default-source/office-of-academic-services/academic-handbook-(undergraduate-studies)-ay2025-26_expanded-fgo_260511.pdf",
             "format": "pdf",
             "source_date": "2026-05-11",
-            "notes": "GPA scale, Expanded FGO, honours. Versioned by 'Last updated' date — use as change signal."
+            "notes": "GPA scale, Expanded FGO, honours. Versioned by 'Last updated' date — use as change signal.",
+            "url_status": "unreachable-2026-12-08",
+            "cross_check": {
+              "url": "https://www.ntu.edu.sg/media/docs/default-source/office-of-academic-services/academic-handbook-(undergraduate-studies)-ay2026-27v3.pdf?sfvrsn=69b13d12_1",
+              "title": "Academic Handbook (Undergraduate Studies) AY2026-27 v3",
+              "source_date": "2026-07-31",
+              "checked_on": "2026-12-08"
+            }
           },
           "area_specialization": {
             "url": "https://www.ntu.edu.sg/eee (area specialization document — intranet/login-gated master)",
@@ -267,6 +274,8 @@
               "NGLP",
               "GER"
             ],
+            "subcap_categories_confidence": "unverified",
+            "subcap_categories_note": "Cross-checked 2026-12-08 against the AY2026-27 Academic Handbook (s6.3.7, last updated 31 Jul 2026): its sub-cap footnote lists Major Core, ICC (Common Core, Professional Series, Care Serve Learn) and named TAIS-Core, USP-Core, NGLP-Core, TAIS-PE and USP-PE1 courses. It does NOT list GER. GER is kept here deliberately: counting it against the sub-cap is the conservative (stricter) reading until confirmed with OAS.\n",
             "remainder_categories": [
               "BDE",
               "MPE_BDE_OPTION"
@@ -317,7 +326,9 @@
               "total_au": 21,
               "subcap_au": null
             }
-          }
+          },
+          "other_cohort_quotas_confidence": "unverified",
+          "other_cohort_quotas_note": "AY2026-27 Handbook s6.3.7 states the 12 AU sub-cap without exempting 3-year or part-time programmes, which contradicts subcap_au: null above. It also does not mention a direct-Year-2 quota. Not used by the engine for this (4-year, Year-1) cohort; confirm before any other cohort shape ships.\n"
         },
         "honours": {
           "confidence": "verified",
@@ -364,7 +375,13 @@
         },
         "dean_list": {
           "confidence": "verified",
-          "rule": "Top 5% of cohort with YGPA >= 4.50, assessed on YGPA BEFORE FGO is applied."
+          "rule": "Top 5% of cohort with YGPA >= 4.50, assessed on YGPA BEFORE FGO is applied.",
+          "min_letter_graded_au": {
+            "full_time": 12,
+            "part_time": 6
+          },
+          "exclusions": "Letter-graded Professional Internship/Attachment, FGO-declared BDEs, Pass/Fail, EX, IP, LOA courses; students with academic or disciplinary misconduct records.",
+          "details_confidence": "unverified"
         },
         "freshmen_gpa_exemption": {
           "confidence": "verified",

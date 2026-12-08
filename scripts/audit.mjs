@@ -18,8 +18,13 @@
 //   node scripts/audit.mjs --no-network          # structure only, offline
 //   node scripts/audit.mjs --json                # machine-readable report
 //
-// Exit code 1 if any actionable GES drift (new year or changed value) is found,
-// so a scheduled run / CI job can turn a red build into a review PR.
+// Exit codes:
+//   0  every networked source was reached and nothing actionable changed
+//   1  actionable drift (new GES year, changed value, or a source changed)
+//   3  INCONCLUSIVE: at least one networked source was unreachable, so "no
+//      drift" cannot be claimed. A silent pass here would be a false all-clear.
+//   2  the auditor itself crashed
+// Pass --allow-unreachable to downgrade 3 to 0 (e.g. a known-flaky source).
 // =============================================================================
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -55,6 +60,7 @@ const EMIT = has("--emit");
 const JSON_OUT = has("--json");
 const NO_NET = has("--no-network");
 const DEGREE_OVERRIDE = opt("--degree");
+const ALLOW_UNREACHABLE = has("--allow-unreachable");
 
 function subdirs(p) {
   return readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory() && d !== "schema");
@@ -142,6 +148,7 @@ function printGes(g) {
 async function main() {
   const report = { run: new Date().toISOString().slice(0, 10), keyPresent: !!process.env.DATA_GOV_SG_API_KEY, cohorts: [] };
   let actionable = false;
+  const unreachable = [];
 
   if (!JSON_OUT) {
     console.log("NTU Academic Co-Pilot — rulebook auditor");
@@ -153,6 +160,7 @@ async function main() {
     const careers = load(base, "careers");
     const ges = await auditGes(meta, careers);
     if (ges.status === "ok" && ges.diff.actionable) actionable = true;
+    if (ges.status === "unreachable") unreachable.push(`${key}: graduate_employment_survey`);
 
     const sources = meta?.sources ?? {};
     const freshness = {};
@@ -162,6 +170,7 @@ async function main() {
         ? { status: "skipped", lastModified: null, etag: null, note: "network disabled" }
         : await checkFreshness(src);
       if (freshness[name].status === "changed") actionable = true;
+      if (freshness[name].status === "unreachable") unreachable.push(`${key}: ${name}`);
     }
 
     const proposedNext = plusOneMonthISO();
@@ -178,9 +187,18 @@ async function main() {
     }
   }
 
+  report.unreachable = unreachable;
+  const inconclusive = unreachable.length > 0 && !ALLOW_UNREACHABLE;
+  report.verdict = actionable ? "drift" : inconclusive ? "inconclusive" : "clean";
+
   if (JSON_OUT) console.log(JSON.stringify(report, null, 2));
-  else console.log(actionable ? "✗ actionable drift found — review and open a rulebook PR." : "✓ no actionable drift.");
-  process.exit(actionable ? 1 : 0);
+  else if (actionable) console.log("✗ actionable drift found — review and open a rulebook PR.");
+  else if (inconclusive) {
+    console.log(`⚠ INCONCLUSIVE — ${unreachable.length} source(s) unreachable; cannot claim "no drift":`);
+    for (const u of unreachable) console.log(`    - ${u}`);
+  } else if (unreachable.length) console.log(`✓ no actionable drift among reachable sources (${unreachable.length} unreachable, allowed by --allow-unreachable).`);
+  else console.log("✓ no actionable drift.");
+  process.exit(actionable ? 1 : inconclusive ? 3 : 0);
 }
 
 main().catch((err) => {
