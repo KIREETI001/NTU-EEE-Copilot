@@ -40,3 +40,20 @@ test("noisy MCF tag 'Boost C++' does not invent a software skill", () => {
 test("parseCourses pulls codes out of pasted text", () => {
   assert.deepEqual(parseCourses("ee4532 Power Electronics A-, EE3015; IE3102\nEE4532"), ["EE4532", "EE3015", "IE3102"]);
 });
+
+test("effectiveYears matches the engine's cases", async () => {
+  const { effectiveYears } = await import("./jobmatch.ts");
+  const cases = [
+    ["min. 8 years’ experience in the same industry", 1, 8],
+    ["3+ years of experience designing converters", 2, 3],
+    ["Experience: 2-4 years", 0, 2],
+    ["more than 100 years in existence", 1, 1],
+    ["fresh graduates welcome", null, null],
+  ];
+  for (const [d, f, e] of cases) assert.equal(effectiveYears({ description: d, minimumYearsExperience: f }), e, d);
+});
+
+test("reposted duplicates are collapsed", () => {
+  const dup = { ...jobs[1], uuid: "repost-of-0002" };
+  assert.equal(rankJobs(index, golden.courses, [...jobs, dup]).results.length, jobs.length);
+});

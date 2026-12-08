@@ -1389,7 +1389,9 @@
               "id": "packaging",
               "label": "IC packaging",
               "aliases": [
-                "packaging",
+                "ic packaging",
+                "semiconductor packaging",
+                "advanced packaging",
                 "assembly and test",
                 "osat",
                 "wire bond",
@@ -1410,7 +1412,10 @@
                 "boost converter",
                 "pfc",
                 "motor drive",
-                "drives"
+                "motor drives",
+                "variable frequency drive",
+                "vfd",
+                "electrical drives"
               ]
             },
             {
@@ -1465,7 +1470,9 @@
               "aliases": [
                 "robotics",
                 "robot",
-                "automation",
+                "robotic",
+                "industrial automation",
+                "factory automation",
                 "ros",
                 "motion control",
                 "mechatronics"
@@ -1500,13 +1507,17 @@
               "label": "Communication systems",
               "aliases": [
                 "communication system",
-                "communications",
+                "communication systems",
+                "communications engineer",
                 "modulation",
                 "telecommunication",
+                "telecommunications",
                 "telecom",
                 "5g",
                 "lte",
-                "wireless",
+                "wireless communication",
+                "wireless communications",
+                "wireless system",
                 "baseband"
               ]
             },
@@ -1515,11 +1526,14 @@
               "label": "Photonics & optical comms",
               "aliases": [
                 "photonics",
-                "optical",
-                "optics",
-                "laser",
-                "fibre",
-                "fiber"
+                "optical communication",
+                "optical fibre",
+                "optical fiber",
+                "fibre optic",
+                "fiber optic",
+                "optoelectronics",
+                "laser diode",
+                "silicon photonics"
               ]
             },
             {
@@ -1529,13 +1543,14 @@
                 "networking",
                 "network engineer",
                 "tcp/ip",
-                "routing",
-                "switching",
+                "ip routing",
+                "network switching",
                 "cisco",
                 "ccna",
                 "lan",
                 "wan",
-                "sd-wan"
+                "sd-wan",
+                "firewall"
               ]
             },
             {
@@ -1608,8 +1623,9 @@
                 "javascript",
                 "typescript",
                 "react",
-                "frontend",
-                "backend",
+                "frontend developer",
+                "backend developer",
+                "full stack",
                 "rest api"
               ]
             },

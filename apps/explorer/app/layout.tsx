@@ -6,6 +6,7 @@ import { cohortLabel } from "@/lib/rulebook";
 import { StudentSessionProvider } from "./providers/StudentSession";
 import { RoleProvider } from "./providers/Role";
 import { RoleSwitch } from "./components/RoleSwitch";
+import { authConfigured } from "@/lib/supabase/config";
 
 const sans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -28,10 +29,14 @@ const NAV = [
   { href: "/", label: "Specializations" },
   { href: "/jobs", label: "Jobs for my courses" },
   { href: "/admissions", label: "Admissions" },
-  { href: "/optimizer", label: "CGPA & FGO planner" },
-  { href: "/eligibility", label: "My eligibility" },
+  { href: "/optimizer", label: "CGPA & FGO planner", needsAuth: true },
+  { href: "/eligibility", label: "My eligibility", needsAuth: true },
   { href: "/suggest", label: "Report an error" },
 ];
+
+// The optimizer and eligibility pages are login-gated. On a deploy without
+// Supabase they can only show a dead end, so don't advertise them.
+const nav = () => NAV.filter((n) => !n.needsAuth || authConfigured());
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <RoleSwitch />
             <nav aria-label="Main" className="-mx-1 flex w-full min-w-0 gap-0.5 overflow-x-auto text-[15px] lg:mx-0 lg:w-auto">
-              {NAV.map((n) => (
+              {nav().map((n) => (
                 <Link key={n.href} href={n.href} className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-ash hover:bg-surface2 hover:text-bone">
                   {n.label}
                 </Link>

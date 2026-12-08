@@ -25,12 +25,14 @@ function LoginInner() {
 
   if (!CONFIGURED) {
     return (
-      <p className="font-mono text-sm text-ash">
-        Auth is not configured in this environment. Set{" "}
-        <code className="text-ember">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-        <code className="text-ember">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to enable login. In
-        local dev the optimizer is reachable without auth.
-      </p>
+      <div className="max-w-[60ch] text-[16px] leading-relaxed text-ash">
+        <h1 className="font-serif text-[28px] font-medium text-bone">Sign-in isn&apos;t available here yet</h1>
+        <p className="mt-3">
+          The CGPA &amp; FGO planner and eligibility check are for signed-in NTU students and are switched off on this
+          site for now. Everything else, including{" "}
+          <a href="/jobs" className="text-bone underline">jobs for your courses</a>, works without an account.
+        </p>
+      </div>
     );
   }
 
