@@ -1,0 +1,88 @@
+# =============================================================================
+# RULEBOOK COHORT META  —  NTU / EEE / AY2026-27
+# =============================================================================
+# This file is the SOURCE OF TRUTH for one cohort. It is human-edited and
+# version-controlled. Git history IS the changelog (NTU publishes none).
+#
+# Every data file in this folder carries `provenance` blocks. The monthly
+# auditor (scripts/audit.mjs — to be built) re-fetches each `source_url`,
+# diffs the EXTRACTED STRUCTURED VALUES (not raw HTML), and opens a PR when a
+# value drifts. It NEVER auto-merges. A human (you) vouches for every change.
+#
+# confidence vocabulary (machine-readable, surfaced in the UI as a badge):
+#   verified   - confirmed from a current official NTU source this cycle
+#   outdated   - from an older/expired source; may no longer hold
+#   unverified - inferred, secondary source, or not yet re-checked
+# =============================================================================
+
+schema_version: "1.0.0"
+
+cohort:
+  university: ntu
+  university_full: "Nanyang Technological University, Singapore"
+  programme: eee
+  programme_full: "Bachelor of Engineering (Electrical & Electronic Engineering)"
+  academic_year: "2026-27"
+  entry: "year-1"            # year-1 | year-2-direct
+  duration_years: 4
+  # The single highest-liability branch in the whole system. FGO rules differ
+  # before vs after this date. Do NOT collapse cohorts across this boundary.
+  fgo_regime: "expanded"     # expanded (>= AY2025-26 Sem2) | standard (earlier)
+  fgo_regime_effective: "2026-01-01"   # AY2025-26 Semester 2; whole degree for this cohort
+
+status:
+  last_full_review: null              # not yet human-reviewed; created 2026-12-08 as a copy-forward
+  reviewed_by: null
+  next_audit_due: "2027-01-08"
+  overall_confidence: "unverified"
+  # known soft spots carried from the research pass — shown to user as caveats
+  open_caveats:
+    - "NEW COHORT (created 2026-12-08): only grading.yaml and tuition fees are checked against AY2026-27 sources. Degree structure, specializations and scholarships are copied from AY2025-26 and marked unverified."
+    - "Indicative Grade Profile is AY2025-26 (latest published); AY2026-27 profile not yet released."
+    - "Whether FGO'd courses count toward a specialization conflicts between NTU's FGO page and this rulebook; kept conservative."
+    - "Some EE6xxx postgraduate technical electives are marked TBC / subject to availability in source."
+    - "Semester (S1/S2) availability is a soft attribute and changes year to year."
+    - "Specialization lists reconciled against the AY2024/25 area-specialization master PDF; a few AY2025-26 deltas may remain for TBC EE6xxx courses."
+    # RESOLVED 2026-06-17: total degree AU = 136, confirmed by the official
+    # Degree Audit AU Requirements (Core 62 + Major PE 21 + ICC-CC 32 + BDE 21).
+
+# Canonical sources the auditor watches. format drives the scraper strategy.
+sources:
+  curriculum_page:
+    url: "https://www.ntu.edu.sg/eee/admissions/programmes/undergraduate-programmes/curriculum-(eee)"
+    format: "html-static"
+    notes: "Sitefinity CMS, server-rendered. High-level AU structure. Easily scrapeable."
+  academic_handbook:
+    url: "https://www.ntu.edu.sg/media/docs/default-source/office-of-academic-services/academic-handbook-(undergraduate-studies)-ay2026-27v3.pdf?sfvrsn=69b13d12_1"
+    format: "pdf"
+    source_date: "2026-07-31"
+    notes: "AY2026-27 handbook v3. GPA scale, Expanded FGO, honours, Dean's List, letter-graded floors. 'Last updated' date is the change signal."
+  area_specialization:
+    url: "https://www.ntu.edu.sg/eee (area specialization document — intranet/login-gated master)"
+    format: "pdf-gated"
+    notes: "Detailed per-area course lists. Requires manual supply when changed."
+  indicative_grade_profile:
+    url: "https://www.ntu.edu.sg/admissions/undergraduate/indicative-grade-profile"
+    format: "pdf"
+    notes: "Annual. AY2026/27 UAS rule change flagged (H1 content subject dropped by default)."
+  tuition_fees:
+    url: "https://www.ntu.edu.sg/admissions/undergraduate/financial-matters/tuition-fees"
+    format: "html+pdf"
+  graduate_employment_survey:
+    url: "https://www.moe.gov.sg/-/media (Joint Autonomous Universities GES) + data.gov.sg collection 415"
+    format: "pdf+opendata"
+    notes: "EEE-specific rows. Prefer data.gov.sg CSV/API where available."
+  course_catalogue:
+    url: "https://wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
+    format: "html-legacy"
+    notes: "Oracle OWA, server-rendered HTML, no public API. Occasional downtime."
+  degree_audit:
+    url: "NTU StudentLink Degree Audit (student-provided PDF)"
+    format: "pdf-personal"
+    source_date: null   # none yet for an AY2026-27 student; the 2026-06 audit belongs to ay2025-26
+    notes: "Authoritative AU structure + grading for one student. Confirmed total AU=136, the 50 AU Core+MPE letter-graded floor, and the CGPA oracle (3.74). Not a watchable public URL."
+  area_specialization_master:
+    url: "EEE area-specialization master PDF (R_AreaSpecialization-EEE)"
+    format: "pdf-gated"
+    source_date: "2024-25"
+    notes: "Previously login-gated master. Specialization design/technical lists reconciled against it; it is AY2024/25, so a few AY2025-26 deltas may remain."

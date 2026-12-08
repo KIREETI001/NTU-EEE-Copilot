@@ -1,0 +1,131 @@
+# =============================================================================
+# DEGREE STRUCTURE  —  NTU / EEE / AY2026-27
+# =============================================================================
+# AU = Academic Unit. 1 AU = 1 hr lecture/tutorial/seminar per week, OR
+# 3 hrs lab/fieldwork per week. Full-time normal load 16-18 AU/sem.
+# =============================================================================
+
+# COPIED FORWARD from ay2025-26 on 2026-12-08 (including the AY2026-27 course
+# refresh from PR #6). Every `verified` below was downgraded to `unverified`:
+# carried-over values are NOT re-checked for this cohort (VERSIONING.md).
+# 2026-12-08: NTU's EEE curriculum page (undated, current) lists Core &
+# Electives 83 + Common Core 17 + Foundation Core 15 + Broadening Electives 21
+# = 136 AU, consistent with the values below. It names no cohort, so this is
+# corroboration, not verification. Confirm with an AY2026-27 Degree Audit.
+
+total_au:
+  value: 136
+  confidence: "unverified"
+  # CONFIRMED 136 by the official Degree Audit (2026-06) AU Requirements table:
+  # Core 62 + Major PE 21 + ICC-Common-Core 32 + BDE 21 = 136. (Earlier sheets
+  # cited 137; resolved against the official source.)
+  note: "Confirmed 136 by the official Degree Audit AU Requirements (Core 62 + Major PE 21 + ICC-Common Core 32 + BDE 21)."
+
+candidature:
+  unit: "years"
+  minimum: 3.5
+  normal: 4.0
+  maximum: 6.0
+  confidence: "unverified"
+
+# Minimum letter-graded AU that MUST come from NTU. The engine uses this as a
+# floor that FGO 'Pass' credits do NOT count toward (a Pass clears graduation
+# AU but not this letter-graded requirement).
+letter_graded_floor_au:
+  value: 69
+  confidence: "verified"
+  source: "AY2026-27 Academic Handbook s3.4.1 (69 AU for 4-year programmes)"
+
+# Minimum letter-graded AU from Core + Major PE specifically (distinct from the
+# 69 AU overall floor above). From the official Degree Audit AU Requirements.
+letter_graded_core_mpe_floor_au:
+  value: 50
+  confidence: "unverified"
+
+# AU structure mirrors the official Degree Audit "AU Requirements" table
+# (Core 62 + Major PE 21 + ICC-Common Core 32 + BDE 21 = 136). The engine's
+# Category enum keeps ICC_CC and FC separate for course tagging; this list is
+# the AU-requirements view a student sees.
+categories:
+  - code: "CORE"
+    name: "Core Courses"
+    au: 62
+    confidence: "unverified"
+    note: "Engineering core (EE/IE) + maths/physics + FYP. Earlier sheet lumped Core+MPE as 83 (62+21)."
+  - code: "MPE"
+    name: "Major Prescribed Electives"
+    au: 21
+    confidence: "unverified"
+    note: "5 Major PEs (Yr3 pre-specialization electives); prerequisites to most Yr4 design/technical electives."
+  - code: "ICC_CC"
+    name: "ICC — Common Core"
+    au: 32
+    confidence: "unverified"
+    note: "ICC common core + Foundation Core (Intro to DS&AI, Engineering Communication, Professional Internship). Earlier sheet split as 17 + 15."
+  - code: "BDE"
+    name: "Broadening & Deepening Electives"
+    au: 21
+    confidence: "unverified"
+
+# Courses with hard constraints the engine must know about individually.
+key_courses:
+  - code: "EE4080"
+    name: "Final Year Project"
+    category: "CORE"
+    au: 8
+    note: "4 AU x 2 semesters. Award of Honours depends on it. FGO-INELIGIBLE."
+    fgo_eligible: false
+    confidence: "unverified"
+  - code: "EE3279"
+    name: "Professional Internship"
+    category: "FC"
+    au: 10
+    note: "20-week attachment. Requires Yr3 standing + >=4 semesters completed. FGO-INELIGIBLE."
+    fgo_eligible: false
+    confidence: "unverified"
+  - code: "PH1012"
+    name: "Physics A"
+    category: "CORE"
+    au: 4
+    note: "Only for students WITHOUT A-level Physics."
+    conditional: true
+    confidence: "unverified"
+
+# Standard semester map. Used by the explorer to show prospective students
+# 'what a degree looks like' and (later) by the optimizer to project loads.
+# Codes are cohort-versioned; treat as indicative for AY2025-26. Codes for the
+# year 1-2 rows were added 2026-12-08 from NTU's Content of Courses (see
+# offerings.yaml); EEE Laboratory 1 = EE1071 is our match by title [likely].
+semester_map:
+  year_1:
+    - "Engineers in Society (EG1001)"
+    - "From Computational Thinking to Programming (IE1005)"
+    - "Mathematics 1 (MH1810)"
+    - "Mathematics 2 (MH1811)"
+    - "Physics (PH1011)"
+    - "Physics Foundation for EEE (EE1102)"
+    - "An Intro to Engineering & Practices (FE1073)"
+    - "EEE Laboratory 1 (EE1071)"
+    - "Circuit Analysis (EE2101 track)"
+    - "Digital Electronics (IE2104)"
+    - "Intro to Data Science & AI (IE0005)"
+  year_2:
+    - "Analog Electronics (EE2102)"
+    - "Semiconductor Fundamentals (EE2103)"
+    - "Electrical Devices & Machines (EE2005)"
+    - "Engineering Mathematics I (IE2106)"
+    - "Engineering Mathematics II (IE2107)"
+    - "Data Structures & Algorithms (IE2108)"
+    - "Signals & Systems (IE2110)"
+    - "Intro to EEE Design & Project (EE2073)"
+  year_3:
+    - "Engineering Electromagnetics (EE3101)"
+    - "Design & Innovation Project (EE3180)"
+    - "Engineering Communication (HW0288)"
+    - "2 x Year-3 Major Prescribed Electives"
+    - "Professional Internship (EE3279, 10 AU)"
+  year_4:
+    - "Final Year Project (EE4080)"
+    - "2 x Design Electives"
+    - "3 x Technical Electives"
+    - "Remaining ICC Common Core + BDE"
