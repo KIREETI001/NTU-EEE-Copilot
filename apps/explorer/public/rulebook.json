@@ -4476,6 +4476,1844 @@
             }
           }
         }
+      },
+      "skills": {
+        "skills": {
+          "confidence": "unverified",
+          "list": [
+            {
+              "id": "circuit-analysis",
+              "label": "Circuit analysis",
+              "aliases": [
+                "circuit analysis",
+                "circuit design",
+                "circuits"
+              ]
+            },
+            {
+              "id": "analog-design",
+              "label": "Analog circuit design",
+              "aliases": [
+                "analog circuit",
+                "analogue circuit",
+                "analog design",
+                "analog ic",
+                "op-amp",
+                "opamp",
+                "amplifier design"
+              ]
+            },
+            {
+              "id": "digital-design",
+              "label": "Digital logic & HDL",
+              "aliases": [
+                "digital design",
+                "digital logic",
+                "verilog",
+                "vhdl",
+                "systemverilog",
+                "fpga",
+                "rtl"
+              ]
+            },
+            {
+              "id": "ic-design",
+              "label": "IC / VLSI design",
+              "aliases": [
+                "ic design",
+                "vlsi",
+                "asic",
+                "chip design",
+                "layout design",
+                "cadence",
+                "mixed-signal",
+                "mixed signal"
+              ]
+            },
+            {
+              "id": "rf",
+              "label": "RF circuits & systems",
+              "aliases": [
+                "rf design",
+                "radio frequency",
+                "rf engineer",
+                "rfic",
+                "antenna",
+                "microwave"
+              ]
+            },
+            {
+              "id": "semiconductor",
+              "label": "Semiconductor devices & process",
+              "aliases": [
+                "semiconductor",
+                "wafer",
+                "fab",
+                "device physics",
+                "process engineer",
+                "process integration",
+                "lithography",
+                "etch",
+                "cmp",
+                "yield"
+              ]
+            },
+            {
+              "id": "tcad",
+              "label": "Device simulation / TCAD",
+              "aliases": [
+                "tcad",
+                "device simulation",
+                "parameter extraction",
+                "spice model"
+              ]
+            },
+            {
+              "id": "packaging",
+              "label": "IC packaging",
+              "aliases": [
+                "ic packaging",
+                "semiconductor packaging",
+                "advanced packaging",
+                "assembly and test",
+                "osat",
+                "wire bond",
+                "flip chip"
+              ]
+            },
+            {
+              "id": "power-electronics",
+              "label": "Power electronics",
+              "aliases": [
+                "power electronics",
+                "power converter",
+                "dc-dc",
+                "dc/dc",
+                "ac/dc",
+                "inverter",
+                "buck",
+                "boost converter",
+                "pfc",
+                "motor drive",
+                "motor drives",
+                "variable frequency drive",
+                "vfd",
+                "electrical drives"
+              ]
+            },
+            {
+              "id": "power-systems",
+              "label": "Power systems & grid",
+              "aliases": [
+                "power system",
+                "power systems",
+                "grid",
+                "substation",
+                "switchgear",
+                "protection relay",
+                "distribution network",
+                "transmission",
+                "high voltage",
+                "electrical installation"
+              ]
+            },
+            {
+              "id": "renewable-energy",
+              "label": "Renewable / clean energy",
+              "aliases": [
+                "renewable",
+                "solar",
+                "photovoltaic",
+                "energy storage",
+                "battery",
+                "clean energy",
+                "microgrid",
+                "electrification"
+              ]
+            },
+            {
+              "id": "control-systems",
+              "label": "Control systems",
+              "aliases": [
+                "control system",
+                "control systems",
+                "control algorithm",
+                "pid",
+                "feedback control",
+                "control engineer",
+                "plc",
+                "scada",
+                "dcs",
+                "process control"
+              ]
+            },
+            {
+              "id": "robotics",
+              "label": "Robotics & automation",
+              "aliases": [
+                "robotics",
+                "robot",
+                "robotic",
+                "industrial automation",
+                "factory automation",
+                "ros",
+                "motion control",
+                "mechatronics"
+              ]
+            },
+            {
+              "id": "embedded",
+              "label": "Embedded systems & firmware",
+              "aliases": [
+                "embedded",
+                "firmware",
+                "microcontroller",
+                "mcu",
+                "rtos",
+                "arm cortex",
+                "stm32",
+                "embedded c"
+              ]
+            },
+            {
+              "id": "dsp",
+              "label": "Digital signal processing",
+              "aliases": [
+                "signal processing",
+                "dsp",
+                "filter design",
+                "fft"
+              ]
+            },
+            {
+              "id": "communications",
+              "label": "Communication systems",
+              "aliases": [
+                "communication system",
+                "communication systems",
+                "communications engineer",
+                "modulation",
+                "telecommunication",
+                "telecommunications",
+                "telecom",
+                "5g",
+                "lte",
+                "wireless communication",
+                "wireless communications",
+                "wireless system",
+                "baseband"
+              ]
+            },
+            {
+              "id": "optical",
+              "label": "Photonics & optical comms",
+              "aliases": [
+                "photonics",
+                "optical communication",
+                "optical fibre",
+                "optical fiber",
+                "fibre optic",
+                "fiber optic",
+                "optoelectronics",
+                "laser diode",
+                "silicon photonics"
+              ]
+            },
+            {
+              "id": "networking",
+              "label": "Computer networking",
+              "aliases": [
+                "networking",
+                "network engineer",
+                "tcp/ip",
+                "ip routing",
+                "network switching",
+                "cisco",
+                "ccna",
+                "lan",
+                "wan",
+                "sd-wan",
+                "firewall"
+              ]
+            },
+            {
+              "id": "machine-learning",
+              "label": "Machine learning",
+              "aliases": [
+                "machine learning",
+                "deep learning",
+                "neural network",
+                "pytorch",
+                "tensorflow",
+                "scikit-learn",
+                "artificial intelligence",
+                "data mining",
+                "pattern recognition"
+              ]
+            },
+            {
+              "id": "computer-vision",
+              "label": "Computer vision & imaging",
+              "aliases": [
+                "computer vision",
+                "image processing",
+                "opencv",
+                "imaging",
+                "video analytics"
+              ]
+            },
+            {
+              "id": "nlp",
+              "label": "Natural language processing",
+              "aliases": [
+                "natural language processing",
+                "nlp",
+                "llm",
+                "large language model"
+              ]
+            },
+            {
+              "id": "data-analysis",
+              "label": "Data analysis & statistics",
+              "aliases": [
+                "data analysis",
+                "data analytics",
+                "statistics",
+                "statistical",
+                "probability",
+                "sql",
+                "pandas"
+              ]
+            },
+            {
+              "id": "software-eng",
+              "label": "Software engineering",
+              "aliases": [
+                "software engineering",
+                "software development",
+                "object oriented",
+                "git",
+                "agile",
+                "unit test"
+              ]
+            },
+            {
+              "id": "web-dev",
+              "label": "Web development",
+              "aliases": [
+                "web application",
+                "web development",
+                "javascript",
+                "typescript",
+                "react",
+                "frontend developer",
+                "backend developer",
+                "full stack",
+                "rest api"
+              ]
+            },
+            {
+              "id": "databases",
+              "label": "Databases",
+              "aliases": [
+                "database",
+                "sql",
+                "postgresql",
+                "mysql",
+                "nosql"
+              ]
+            },
+            {
+              "id": "cybersecurity",
+              "label": "Information security",
+              "aliases": [
+                "cybersecurity",
+                "cyber security",
+                "information security",
+                "encryption",
+                "penetration testing",
+                "iso 27001"
+              ]
+            },
+            {
+              "id": "computer-arch",
+              "label": "Computer architecture",
+              "aliases": [
+                "computer architecture",
+                "cpu architecture",
+                "risc-v",
+                "processor design"
+              ]
+            },
+            {
+              "id": "iot-cps",
+              "label": "IoT / cyber-physical systems",
+              "aliases": [
+                "iot",
+                "internet of things",
+                "cyber-physical",
+                "sensor network",
+                "edge device"
+              ]
+            },
+            {
+              "id": "biomedical",
+              "label": "Biomedical instrumentation",
+              "aliases": [
+                "biomedical",
+                "medical device",
+                "medical devices",
+                "biosensor",
+                "physiological",
+                "ecg",
+                "eeg"
+              ]
+            },
+            {
+              "id": "electromagnetics",
+              "label": "Electromagnetics / EMC",
+              "aliases": [
+                "electromagnetic",
+                "emc",
+                "emi",
+                "signal integrity",
+                "electromagnetics"
+              ]
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "aliases": [
+                "python"
+              ]
+            },
+            {
+              "id": "matlab",
+              "label": "MATLAB / Simulink",
+              "aliases": [
+                "matlab",
+                "simulink"
+              ]
+            },
+            {
+              "id": "project-delivery",
+              "label": "Engineering project delivery",
+              "aliases": [
+                "project management",
+                "prototyping",
+                "product development",
+                "design review"
+              ]
+            }
+          ]
+        },
+        "course_skills": {
+          "confidence": "unverified",
+          "outline_source": "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main",
+          "outline_checked_on": "2026-12-08",
+          "outline_checked": [
+            "BG3104",
+            "BG3105",
+            "EE2005",
+            "EE2073",
+            "EE2101",
+            "EE2102",
+            "EE2103",
+            "EE3011",
+            "EE3013",
+            "EE3015",
+            "EE3018",
+            "EE3019",
+            "EE3101",
+            "EE3180",
+            "EE4227",
+            "EE4228",
+            "EE4268",
+            "EE4273",
+            "EE4285",
+            "EE4323",
+            "EE4324",
+            "EE4341",
+            "EE4343",
+            "EE4344",
+            "EE4523",
+            "EE4524",
+            "EE4530",
+            "EE4532",
+            "EE4533",
+            "EE4534",
+            "EE4623",
+            "EE4624",
+            "EE4645",
+            "EE4647",
+            "EE4903",
+            "EE4904",
+            "EE6108",
+            "EE6111",
+            "EE6225",
+            "EE6301",
+            "EE6309",
+            "EE6311",
+            "EE6316",
+            "EE6403",
+            "EE6405",
+            "EE6427",
+            "EE6601",
+            "EE6610",
+            "IE0005",
+            "IE1005",
+            "IE2104",
+            "IE2108",
+            "IE2110",
+            "IE3012",
+            "IE3014",
+            "IE3017",
+            "IE3102",
+            "IE4001",
+            "IE4120",
+            "IE4129",
+            "IE4154",
+            "IE4155",
+            "IE4422",
+            "IE4424",
+            "IE4476",
+            "IE4483",
+            "IE4497",
+            "IE4727",
+            "IE4728",
+            "IE4756",
+            "IE4758",
+            "IE4791"
+          ],
+          "outline_not_found": [
+            "EE3279",
+            "EE4535",
+            "IE4491",
+            "IE4757"
+          ],
+          "map": {
+            "EE2101": [
+              "circuit-analysis"
+            ],
+            "EE2102": [
+              "analog-design",
+              "circuit-analysis"
+            ],
+            "EE2103": [
+              "semiconductor"
+            ],
+            "IE2108": [
+              "software-eng",
+              "python"
+            ],
+            "IE2110": [
+              "dsp"
+            ],
+            "IE0005": [
+              "data-analysis",
+              "machine-learning"
+            ],
+            "IE1005": [
+              "python"
+            ],
+            "IE2104": [
+              "digital-design"
+            ],
+            "EE2005": [
+              "power-systems"
+            ],
+            "EE2073": [
+              "project-delivery",
+              "circuit-analysis"
+            ],
+            "EE3101": [
+              "electromagnetics"
+            ],
+            "EE3180": [
+              "project-delivery"
+            ],
+            "EE3279": [
+              "project-delivery"
+            ],
+            "EE3011": [
+              "control-systems"
+            ],
+            "EE3013": [
+              "semiconductor"
+            ],
+            "EE3015": [
+              "power-systems",
+              "power-electronics"
+            ],
+            "EE3018": [
+              "optical"
+            ],
+            "EE3019": [
+              "ic-design",
+              "analog-design"
+            ],
+            "IE3012": [
+              "communications"
+            ],
+            "IE3014": [
+              "dsp"
+            ],
+            "IE3017": [
+              "networking"
+            ],
+            "IE3102": [
+              "embedded"
+            ],
+            "EE4227": [
+              "control-systems",
+              "embedded",
+              "power-electronics"
+            ],
+            "EE4228": [
+              "machine-learning",
+              "computer-vision"
+            ],
+            "EE4268": [
+              "robotics",
+              "control-systems"
+            ],
+            "EE4273": [
+              "control-systems"
+            ],
+            "EE4285": [
+              "machine-learning"
+            ],
+            "EE6225": [
+              "control-systems"
+            ],
+            "EE4323": [
+              "ic-design",
+              "analog-design"
+            ],
+            "EE4324": [
+              "rf",
+              "ic-design"
+            ],
+            "EE4341": [
+              "analog-design",
+              "power-electronics"
+            ],
+            "EE4343": [
+              "rf",
+              "analog-design"
+            ],
+            "EE4344": [
+              "ic-design",
+              "digital-design"
+            ],
+            "EE6309": [
+              "ic-design",
+              "digital-design"
+            ],
+            "EE4523": [
+              "power-systems",
+              "project-delivery"
+            ],
+            "EE4524": [
+              "renewable-energy",
+              "power-electronics"
+            ],
+            "EE4530": [
+              "power-systems",
+              "control-systems"
+            ],
+            "EE4532": [
+              "power-electronics"
+            ],
+            "EE4533": [
+              "power-systems"
+            ],
+            "EE4534": [
+              "power-systems",
+              "renewable-energy"
+            ],
+            "EE4535": [
+              "power-systems",
+              "renewable-energy",
+              "data-analysis"
+            ],
+            "EE4623": [
+              "tcad",
+              "semiconductor"
+            ],
+            "EE4624": [
+              "tcad",
+              "ic-design"
+            ],
+            "EE4645": [
+              "semiconductor"
+            ],
+            "EE4647": [
+              "semiconductor"
+            ],
+            "EE6601": [
+              "semiconductor",
+              "packaging"
+            ],
+            "EE6311": [
+              "optical",
+              "semiconductor"
+            ],
+            "EE6316": [
+              "ic-design",
+              "machine-learning"
+            ],
+            "EE6610": [
+              "packaging",
+              "semiconductor"
+            ],
+            "EE4903": [
+              "biomedical"
+            ],
+            "EE4904": [
+              "biomedical"
+            ],
+            "EE6301": [
+              "biomedical"
+            ],
+            "BG3104": [
+              "biomedical",
+              "computer-vision"
+            ],
+            "BG3105": [
+              "biomedical"
+            ],
+            "IE4120": [
+              "optical",
+              "communications"
+            ],
+            "IE4129": [
+              "communications",
+              "rf"
+            ],
+            "IE4154": [
+              "communications",
+              "dsp"
+            ],
+            "IE4155": [
+              "communications",
+              "networking"
+            ],
+            "EE6108": [
+              "networking"
+            ],
+            "EE6111": [
+              "communications"
+            ],
+            "IE4001": [
+              "software-eng"
+            ],
+            "IE4422": [
+              "machine-learning",
+              "nlp",
+              "computer-vision"
+            ],
+            "IE4424": [
+              "machine-learning"
+            ],
+            "IE4476": [
+              "computer-vision"
+            ],
+            "IE4483": [
+              "machine-learning",
+              "data-analysis"
+            ],
+            "IE4491": [
+              "data-analysis"
+            ],
+            "IE4497": [
+              "machine-learning"
+            ],
+            "EE6403": [
+              "networking",
+              "dsp"
+            ],
+            "EE6405": [
+              "nlp",
+              "machine-learning",
+              "python"
+            ],
+            "EE6427": [
+              "computer-vision",
+              "dsp"
+            ],
+            "IE4727": [
+              "web-dev"
+            ],
+            "IE4728": [
+              "networking"
+            ],
+            "IE4756": [
+              "computer-arch"
+            ],
+            "IE4757": [
+              "iot-cps",
+              "embedded"
+            ],
+            "IE4758": [
+              "cybersecurity"
+            ],
+            "IE4791": [
+              "databases"
+            ]
+          }
+        }
+      },
+      "offerings": {
+        "source": "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main",
+        "fetched_on": "2026-12-08",
+        "semesters_checked": [
+          "2025_1",
+          "2025_2",
+          "2026_1",
+          "2026_2"
+        ],
+        "confidence": "verified",
+        "not_listed_either_year": [
+          {
+            "code": "EE4535",
+            "note": "Specialization technical elective (Power & Energy); not on Content of Courses for AY2025-26 or AY2026-27."
+          },
+          {
+            "code": "IE4491",
+            "note": "Specialization technical elective (Data Intelligence & Processing); not listed AY2025-26 or AY2026-27."
+          },
+          {
+            "code": "IE4757",
+            "note": "Specialization technical elective (Computer Engineering); not listed AY2025-26 or AY2026-27."
+          }
+        ],
+        "courses": {
+          "BG3104": {
+            "title": "Biomedical Imaging",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "BG3105": {
+            "title": "Biomedical Instrumentation",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "CB1131": {
+            "title": "Introduction to Biomolecular Engineering",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "CC0001": {
+            "title": "Inquiry & Communication in an Interdisciplinary World",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0002": {
+            "title": "Navigating the Digital World",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0003": {
+            "title": "Ethics & Civics in a Multicultural World",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0005": {
+            "title": "Healthy Living & Wellbeing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0006": {
+            "title": "Sustainability: Society, Economy & Environment",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0007": {
+            "title": "Science & Technology for Humanity",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CC0015": {
+            "title": "Health & Wellbeing",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CH1104": {
+            "title": "Materials & Energy Balances",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0101": {
+            "title": "Silver Reach - Youth Outreach to Seniors",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2"
+            ]
+          },
+          "CL0102": {
+            "title": "Silver Sparks - Youth Advocates for Active Ageing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2"
+            ]
+          },
+          "CL0103": {
+            "title": "Learning with Children through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0104": {
+            "title": "Engaging with Youths through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0105": {
+            "title": "Connecting with Seniors through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0106": {
+            "title": "Learning in Inclusive Communities through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0107": {
+            "title": "Supporting Reintegration through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0108": {
+            "title": "Partnering Migrant Workers through Service-Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S2"
+            ]
+          },
+          "CL0109": {
+            "title": "Caring for Shelter-Based Communities through S-L",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S2"
+            ]
+          },
+          "CV1011": {
+            "title": "Mechanics of Materials",
+            "au": 4,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "CV1012": {
+            "title": "Fluid Mechanics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE1071": {
+            "title": "Introduction to EEE Laboratories",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE1102": {
+            "title": "Physics Foundation for Electrical & Electronic Engineering",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE2005": {
+            "title": "Electrical Devices & Machines",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE2073": {
+            "title": "Introduction to EEE Design & Project",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE2101": {
+            "title": "Circuit Analysis",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE2102": {
+            "title": "Analog Electronics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE2103": {
+            "title": "Semiconductor Fundamentals",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3011": {
+            "title": "Modelling & Control",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3013": {
+            "title": "Semiconductor Devices & Processing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3015": {
+            "title": "Power Systems & Conversion",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3018": {
+            "title": "Introduction to Photonics Technologies",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE3019": {
+            "title": "Integrated Electronics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3101": {
+            "title": "Engineering Electromagnetics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE3180": {
+            "title": "Design & Innovation Project",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4227": {
+            "title": "Control Engineering Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4228": {
+            "title": "Intelligent Systems Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4268": {
+            "title": "Robotics & Automation",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4273": {
+            "title": "Digital Control Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4285": {
+            "title": "Computational Intelligence",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4323": {
+            "title": "Mixed-Signal IC Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4324": {
+            "title": "Radio Frequency Integrated System Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4341": {
+            "title": "Advanced Analog Circuits",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4343": {
+            "title": "Radio Frequency Circuits",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4344": {
+            "title": "Analysis & Design of Integrated Circuits",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4523": {
+            "title": "Power Engineering Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4524": {
+            "title": "Design of Clean Energy Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4530": {
+            "title": "Power System Analysis & Control",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4532": {
+            "title": "Power Electronics & Drives",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4533": {
+            "title": "Power Apparatus & System Protection",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4534": {
+            "title": "Modern Distribution Systems with Renewable Resources",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4623": {
+            "title": "CMOS Process & Device Simulation",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4624": {
+            "title": "Device Parameter Extraction & Layout Implementation",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4645": {
+            "title": "Microfabrication Engineering",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE4647": {
+            "title": "Microelectronic Devices",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4903": {
+            "title": "Physiological Systems Analysis",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE4904": {
+            "title": "Biomedical Instrumentation",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6108": {
+            "title": "Computer Networks",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE6111": {
+            "title": "5G Communication & Beyond",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6225": {
+            "title": "Multivariable Control Systems Analysis & Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE6301": {
+            "title": "Smart Biosensors & Systems for Healthcare",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE6309": {
+            "title": "VLSI Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6311": {
+            "title": "Integrated Nanophotonic Devices",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE6316": {
+            "title": "Integrated Circuits for AI",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EE6403": {
+            "title": "Distributed Multimedia Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6405": {
+            "title": "Natural Language Processing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6427": {
+            "title": "Video Signal Processing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6601": {
+            "title": "Advanced Wafer Processing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EE6610": {
+            "title": "Integrated Circuit (IC) Packaging",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "EG1001": {
+            "title": "Engineers in Society",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "EG2810": {
+            "title": "Mathematics a",
+            "au": 4,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "ES4304": {
+            "title": "Eyes on Earth - Satellite Remote Sensing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "ET0001": {
+            "title": "Enterprise & Innovation",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1"
+            ]
+          },
+          "FE1073": {
+            "title": "An Introduction to Engineering & Practices",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "GC0001": {
+            "title": "Sustainability: Seeing through the Haze",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S1"
+            ]
+          },
+          "HW0001": {
+            "title": "Introduction to Academic Communication",
+            "au": 0,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "HW0288": {
+            "title": "Engineering Communication",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "HY0001": {
+            "title": "Ethics & Moral Reasoning",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE0005": {
+            "title": "Introduction to Data Science & Artificial Intelligence",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE1005": {
+            "title": "From Computational Thinking to Programming",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE2104": {
+            "title": "Digital Electronics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE2106": {
+            "title": "Engineering Mathematics I",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE2107": {
+            "title": "Engineering Mathematics II",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE2108": {
+            "title": "Data Structures & Algorithms in Python",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE2110": {
+            "title": "Signals & Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE3012": {
+            "title": "Communication Principles",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE3014": {
+            "title": "Digital Signal Processing",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE3017": {
+            "title": "Computer Communications",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE3102": {
+            "title": "Microprocessors",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4001": {
+            "title": "Software Engineering",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4120": {
+            "title": "Optical Communication System Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4129": {
+            "title": "Wireless System Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4154": {
+            "title": "Digital & Telecommunications Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4155": {
+            "title": "Wireless Communications & Mobile Networks",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4422": {
+            "title": "Multimodal Large Language Models - Theory & Applications",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4424": {
+            "title": "Machine Learning Design & Application",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4476": {
+            "title": "Image Processing & Computer Vision",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4483": {
+            "title": "Artificial Intelligence & Data Mining",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4497": {
+            "title": "Pattern Recognition & Deep Learning",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4727": {
+            "title": "Web Application Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4728": {
+            "title": "Enterprise Network Design",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4756": {
+            "title": "Computer Architecture",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "IE4758": {
+            "title": "Information Security",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "IE4791": {
+            "title": "Database Systems",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "MA2003": {
+            "title": "Introduction to Thermo-Fluids",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "MA2024": {
+            "title": "Engineering Materials & Manufacturing Processes",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "MH1810": {
+            "title": "Mathematics 1",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "MH1811": {
+            "title": "Mathematics 2",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "ML0003": {
+            "title": "Kickstart Your Career Success",
+            "au": 1,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1"
+            ]
+          },
+          "ML0004": {
+            "title": "Career Design & Workplace Readiness in a Dynamic World",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "MS1013": {
+            "title": "Materials Chemistry I",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2026-27 S1"
+            ]
+          },
+          "MS1014": {
+            "title": "Materials Chemistry II",
+            "au": 2,
+            "offered": [
+              "AY2025-26 S2",
+              "AY2026-27 S2"
+            ]
+          },
+          "NH0001": {
+            "title": "Tech-For-Good Service Learning",
+            "au": 3,
+            "offered": [
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "PH1011": {
+            "title": "Physics",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "PH1012": {
+            "title": "Physics a",
+            "au": 4,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          },
+          "SP0061": {
+            "title": "Science & Technology for Humanity",
+            "au": 3,
+            "offered": [
+              "AY2025-26 S1",
+              "AY2025-26 S2",
+              "AY2026-27 S1",
+              "AY2026-27 S2"
+            ]
+          }
+        }
       }
     }
   }

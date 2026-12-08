@@ -175,3 +175,11 @@ def test_ay2026_offerings_refresh_is_wired_in():
     # Every mapped course is either offered or explicitly recorded as not listed.
     not_listed = {c["code"] for c in bundle["offerings"]["not_listed_either_year"]}
     assert {c for c in mapped if c not in offered} <= not_listed | {"EE3279"}
+
+
+def test_ay2026_27_cohort_has_skills_and_offerings():
+    from app.jobmatch_service import skill_index
+
+    idx = skill_index("ntu", "eee", "ay2026-27")
+    out = rank_jobs(idx, ["IE4422", "EE2005"], [], max_years=None)
+    assert {"nlp", "power-systems"} <= set(out["profile"]["skills"])
