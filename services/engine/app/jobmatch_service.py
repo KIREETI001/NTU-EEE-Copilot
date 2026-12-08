@@ -28,6 +28,10 @@ def _course_titles(bundle: dict, university: str, cohort: str) -> dict[str, str]
         for k in ("design_electives", "technical_electives"):
             for c in sp.get(k, []):
                 titles[c["code"]] = c["title"]
+    # Official titles from NTU's Content of Courses win over everything above.
+    for code, c in ((bundle.get("offerings") or {}).get("courses") or {}).items():
+        if c.get("title"):
+            titles[code] = c["title"]
     return titles
 
 

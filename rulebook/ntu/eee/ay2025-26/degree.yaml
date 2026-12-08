@@ -84,23 +84,28 @@ key_courses:
 
 # Standard semester map. Used by the explorer to show prospective students
 # 'what a degree looks like' and (later) by the optimizer to project loads.
-# Codes are cohort-versioned; treat as indicative for AY2025-26.
+# Codes are cohort-versioned; treat as indicative for AY2025-26. Codes for the
+# year 1-2 rows were added 2026-12-08 from NTU's Content of Courses (see
+# offerings.yaml); EEE Laboratory 1 = EE1071 is our match by title [likely].
 semester_map:
   year_1:
-    - "Engineers in Society"
-    - "From Computational Thinking to Programming"
-    - "Mathematics I & II"
-    - "Physics / Physics Foundation for EEE"
-    - "An Intro to Engineering & Practices"
-    - "EEE Laboratory 1"
+    - "Engineers in Society (EG1001)"
+    - "From Computational Thinking to Programming (IE1005)"
+    - "Mathematics 1 (MH1810)"
+    - "Mathematics 2 (MH1811)"
+    - "Physics (PH1011)"
+    - "Physics Foundation for EEE (EE1102)"
+    - "An Intro to Engineering & Practices (FE1073)"
+    - "EEE Laboratory 1 (EE1071)"
     - "Circuit Analysis (EE2101 track)"
-    - "Digital Electronics"
-    - "Intro to Data Science & AI (Foundation Core)"
+    - "Digital Electronics (IE2104)"
+    - "Intro to Data Science & AI (IE0005)"
   year_2:
     - "Analog Electronics (EE2102)"
     - "Semiconductor Fundamentals (EE2103)"
-    - "Electrical Devices & Machines"
-    - "Engineering Mathematics I & II (IE2107)"
+    - "Electrical Devices & Machines (EE2005)"
+    - "Engineering Mathematics I (IE2106)"
+    - "Engineering Mathematics II (IE2107)"
     - "Data Structures & Algorithms (IE2108)"
     - "Signals & Systems (IE2110)"
     - "Intro to EEE Design & Project (EE2073)"

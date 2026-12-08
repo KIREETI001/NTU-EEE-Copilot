@@ -55,12 +55,16 @@ skills:
 # (AY2025 S1/S2, AY2026 S1). Those pages verify what each course COVERS; turning
 # that into employer-facing skill labels is still our judgement, so the block
 # stays `unverified`. `outline_checked` lists the codes whose outline was read.
-# IE2107 (Engineering Mathematics II) is deliberately unmapped: no job-ad skill.
+# Deliberately unmapped (no job-ad skill they can back on their own): IE2106 and
+# IE2107 (Engineering Mathematics I and II), EE1071 (1 AU intro labs), EE1102
+# (physics foundation). Added 2026-12-08 from the AY2026-27 offerings refresh:
+# EE2005, EE6311, EE6316, IE0005, IE1005, IE2104, IE4422. IE1005's outline does
+# not name its language; mapping it to python is our assumption.
 course_skills:
   confidence: "unverified"
   outline_source: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
   outline_checked_on: "2026-12-08"
-  outline_checked: [BG3104, BG3105, EE2073, EE2101, EE2102, EE2103, EE3011, EE3013, EE3015, EE3018, EE3019, EE3101, EE3180, EE4227, EE4228, EE4268, EE4273, EE4285, EE4323, EE4324, EE4341, EE4343, EE4344, EE4523, EE4524, EE4530, EE4532, EE4533, EE4534, EE4623, EE4624, EE4645, EE4647, EE4903, EE4904, EE6108, EE6111, EE6225, EE6301, EE6309, EE6403, EE6405, EE6427, EE6601, EE6610, IE2108, IE2110, IE3012, IE3014, IE3017, IE3102, IE4001, IE4120, IE4129, IE4154, IE4155, IE4424, IE4476, IE4483, IE4497, IE4727, IE4728, IE4756, IE4758, IE4791]
+  outline_checked: [BG3104, BG3105, EE2005, EE2073, EE2101, EE2102, EE2103, EE3011, EE3013, EE3015, EE3018, EE3019, EE3101, EE3180, EE4227, EE4228, EE4268, EE4273, EE4285, EE4323, EE4324, EE4341, EE4343, EE4344, EE4523, EE4524, EE4530, EE4532, EE4533, EE4534, EE4623, EE4624, EE4645, EE4647, EE4903, EE4904, EE6108, EE6111, EE6225, EE6301, EE6309, EE6311, EE6316, EE6403, EE6405, EE6427, EE6601, EE6610, IE0005, IE1005, IE2104, IE2108, IE2110, IE3012, IE3014, IE3017, IE3102, IE4001, IE4120, IE4129, IE4154, IE4155, IE4422, IE4424, IE4476, IE4483, IE4497, IE4727, IE4728, IE4756, IE4758, IE4791]
   outline_not_found: [EE3279, EE4535, IE4491, IE4757]
   map:
     EE2101: [circuit-analysis]
@@ -68,6 +72,10 @@ course_skills:
     EE2103: [semiconductor]
     IE2108: [software-eng, python]
     IE2110: [dsp]
+    IE0005: [data-analysis, machine-learning]
+    IE1005: [python]
+    IE2104: [digital-design]
+    EE2005: [power-systems]
     EE2073: [project-delivery, circuit-analysis]
     EE3101: [electromagnetics]
     EE3180: [project-delivery]
@@ -105,6 +113,8 @@ course_skills:
     EE4645: [semiconductor]
     EE4647: [semiconductor]
     EE6601: [semiconductor, packaging]
+    EE6311: [optical, semiconductor]
+    EE6316: [ic-design, machine-learning]
     EE6610: [packaging, semiconductor]
     EE4903: [biomedical]
     EE4904: [biomedical]
@@ -118,6 +128,7 @@ course_skills:
     EE6108: [networking]
     EE6111: [communications]
     IE4001: [software-eng]
+    IE4422: [machine-learning, nlp, computer-vision]
     IE4424: [machine-learning]
     IE4476: [computer-vision]
     IE4483: [machine-learning, data-analysis]

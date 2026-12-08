@@ -4,7 +4,11 @@
 # 8 Final-Year Area Specializations. Codes are COHORT-VERSIONED: AY2025-26
 # renumbered several design electives (e.g. EE4503->EE4523, EE4303->EE4323,
 # EE4207->EE4227). A student's valid code set depends on their final-year AY.
-# `avail` (S1/S2) is a SOFT attribute — flagged subject to change.
+# `avail` (S1/S2) is a SOFT attribute — flagged subject to change. Checked
+# 2026-12-08 against NTU's Content of Courses for AY2026-27 (see offerings.yaml):
+# EE6427 S1->S2, EE6610 S2->S1, EE6111/EE6405/IE4497 now S1+S2, IE4497 renamed
+# 'Pattern Recognition & Deep Learning', EE4535/IE4491/IE4757 not listed in
+# AY2025-26 or AY2026-27 (kept, since the rule list still names them).
 # =============================================================================
 
 recognition_rules:
@@ -28,12 +32,12 @@ year3_major_prescribed_electives:      # the 9 MPEs (Yr3 prerequisites). VERIFIE
     - { code: "EE3011", title: "Modelling & Control",                 avail: ["S1","S2"] }
     - { code: "EE3013", title: "Semiconductor Devices & Processing",  avail: ["S1","S2"] }
     - { code: "EE3015", title: "Power Systems & Conversion",          avail: ["S1","S2"] }
-    - { code: "EE3018", title: "Introduction to Photonics",           avail: ["S1"] }
+    - { code: "EE3018", title: "Introduction to Photonics Technologies",           avail: ["S1"] }
     - { code: "EE3019", title: "Integrated Electronics / IC Design",  avail: ["S1","S2"] }
     - { code: "IE3012", title: "Communication Principles",            avail: ["S1","S2"] }
     - { code: "IE3014", title: "Digital Signal Processing",           avail: ["S1","S2"] }
     - { code: "IE3017", title: "Computer Communications",             avail: ["S1","S2"] }
-    - { code: "IE3102", title: "Microprocessor",                      avail: ["S1","S2"] }
+    - { code: "IE3102", title: "Microprocessors",                      avail: ["S1","S2"] }
 
 specializations:
   - slug: "power-clean-energy"
@@ -49,7 +53,7 @@ specializations:
       - { code: "EE4532", title: "Power Electronics and Drives",       avail: ["S1"] }
       - { code: "EE4533", title: "Power Apparatus and System Protection", avail: ["S2"] }
       - { code: "EE4534", title: "Modern Distribution Systems with Renewable Resources", avail: ["S2"] }
-      - { code: "EE4535", title: "Digitalization & Electrification of Energy Systems", avail: ["TBC"] }
+      - { code: "EE4535", title: "Digitalization & Electrification of Energy Systems", avail: ["Not listed AY2025-26 or AY2026-27"] }
     change_flag: "Design codes renumbered EE4503/EE4504 -> EE4523/EE4524 in AY2025-26."
 
   - slug: "robotics-advanced-automation"
@@ -58,7 +62,7 @@ specializations:
     required_mpe: ["EE3011", "any EE/IE3xxx"]
     design_electives:
       - { code: "EE4227", title: "Control Engineering Design", avail: ["S1"] }
-      - { code: "EE4228", title: "Intelligent System Design",  avail: ["S2"] }
+      - { code: "EE4228", title: "Intelligent Systems Design",  avail: ["S2"] }
     technical_electives:
       - { code: "EE4268", title: "Robotics and Automation",                       avail: ["S1"] }
       - { code: "EE4273", title: "Digital Control Systems",                       avail: ["S2"] }
@@ -78,7 +82,7 @@ specializations:
       - { code: "IE4154", title: "Digital and Telecommunication Systems",          avail: ["S1"] }
       - { code: "IE4155", title: "Wireless Communications & Mobile Networks",       avail: ["S2"] }
       - { code: "EE6108", title: "Computer Networks",                              avail: ["S1"] }
-      - { code: "EE6111", title: "5G & Beyond Communication",                      avail: ["S1"] }
+      - { code: "EE6111", title: "5G Communication & Beyond",                      avail: ["S1", "S2"] }
 
   - slug: "computing-intelligent-systems"
     name: "Computing & Intelligent Systems"
@@ -93,7 +97,7 @@ specializations:
       - { code: "IE4001", title: "Software Engineering",                  avail: ["S2"] }
       - { code: "IE4483", title: "Artificial Intelligence & Data Mining", avail: ["S1"] }
       - { code: "IE4756", title: "Computer Architecture",                 avail: ["S2"] }
-      - { code: "IE4757", title: "Cyber Physical Systems",               avail: ["TBC"] }
+      - { code: "IE4757", title: "Cyber Physical Systems",               avail: ["Not listed AY2025-26 or AY2026-27"] }
       - { code: "IE4758", title: "Information Security",                  avail: ["S1"] }
       - { code: "IE4791", title: "Database Systems",                      avail: ["S2"] }
 
@@ -103,17 +107,17 @@ specializations:
     note: "User's own specialization track."
     required_mpe: ["IE3014", "IE3017", "IE3102", "EE3011"]
     design_electives:
-      - { code: "EE4228", title: "Intelligent System Design",             avail: ["S2"] }
+      - { code: "EE4228", title: "Intelligent Systems Design",             avail: ["S2"] }
       - { code: "IE4424", title: "Machine Learning Design & Application",  avail: ["S2"] }
     technical_electives:
       - { code: "EE4285", title: "Computational Intelligence",            avail: ["S2"] }
       - { code: "EE6403", title: "Distributed Multimedia Systems",        avail: ["S2"] }
-      - { code: "EE6405", title: "Natural Language Processing",           avail: ["S1"] }
-      - { code: "EE6427", title: "Video Signal Processing",              avail: ["S1"] }
+      - { code: "EE6405", title: "Natural Language Processing",           avail: ["S1", "S2"] }
+      - { code: "EE6427", title: "Video Signal Processing",              avail: ["S2"] }
       - { code: "IE4476", title: "Image Processing & Computer Vision",    avail: ["S1"] }
       - { code: "IE4483", title: "Artificial Intelligence & Data Mining", avail: ["S1"] }
-      - { code: "IE4491", title: "Probability Theory and Applications",   avail: ["S1"] }
-      - { code: "IE4497", title: "Pattern Recognition & Machine Learning", avail: ["S2"] }
+      - { code: "IE4491", title: "Probability Theory and Applications",   avail: ["Not listed AY2025-26 or AY2026-27"] }
+      - { code: "IE4497", title: "Pattern Recognition & Deep Learning", avail: ["S1", "S2"] }
 
   - slug: "ic-design"
     name: "IC Design"
@@ -127,7 +131,7 @@ specializations:
       - { code: "EE4343", title: "Radio Frequency Circuits",                  avail: ["S2"] }
       - { code: "EE4344", title: "Analysis & Design of Integrated Circuits",  avail: ["S2"] }
       - { code: "EE6301", title: "Smart Biosensors & Systems for Healthcare", avail: ["S1"] }
-      - { code: "EE6309", title: "VLSI System",                               avail: ["S2"], level: "PG" }
+      - { code: "EE6309", title: "VLSI Systems",                               avail: ["S2"], level: "PG" }
     change_flag: "Design codes renumbered EE4303/EE4304 -> EE4323/EE4324 in AY2025-26."
 
   - slug: "micro-nano-electronics"
@@ -141,7 +145,7 @@ specializations:
       - { code: "EE4645", title: "Microfabrication Engineering",              avail: ["S2"] }
       - { code: "EE4647", title: "Microelectronic Devices",                   avail: ["S1"] }
       - { code: "EE6601", title: "Advanced Wafer Processing",                 avail: ["S2"] }
-      - { code: "EE6610", title: "Integrated Circuit (IC) Packaging",         avail: ["S2"] }
+      - { code: "EE6610", title: "Integrated Circuit (IC) Packaging",         avail: ["S1"] }
       - { code: "EE6301", title: "Smart Biosensors & Systems for Healthcare", avail: ["S1"] }
 
   - slug: "biomedical-electronics"
@@ -150,7 +154,7 @@ specializations:
     required_mpe: ["EE3011", "any EE/IE3xxx"]
     design_electives:
       - { code: "EE4227", title: "Control Engineering Design", avail: ["S1"] }
-      - { code: "EE4228", title: "Intelligent System Design",  avail: ["S2"] }
+      - { code: "EE4228", title: "Intelligent Systems Design",  avail: ["S2"] }
     technical_electives:
       - { code: "EE4285", title: "Computational Intelligence",                  avail: ["S2"] }
       - { code: "EE4903", title: "Physiological Systems Analysis",              avail: ["S1"] }

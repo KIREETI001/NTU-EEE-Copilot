@@ -14,7 +14,7 @@ import yaml
 # repo_root/rulebook  (this file is services/engine/app/rulebook.py)
 RULEBOOK_ROOT = Path(__file__).resolve().parents[3] / "rulebook"
 
-_FILES = ["meta", "degree", "grading", "specializations", "admissions", "careers", "skills"]
+_FILES = ["meta", "degree", "grading", "specializations", "admissions", "careers", "skills", "offerings"]
 
 
 @functools.lru_cache(maxsize=32)
